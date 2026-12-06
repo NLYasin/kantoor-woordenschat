@@ -8160,7 +8160,7 @@ stReveal=function(){revealBefore55();if(!st?.revealed)return;const c=CARDS.find(
  ans.querySelectorAll('.st-meaning29 .st-tr,.st-info-visible51 .st-tr').forEach(e=>{if(e.lang!=='nl')e.remove();});
  const old=ans.querySelector('.st-meaning29');if(old&&!old.querySelector('.st-heard29'))old.remove();
  const lbl=ans.querySelector('.st-info-heading51');if(lbl)lbl.textContent='Kullanım notları';
- if(!ans.querySelector('.tr-answer55')){const d=document.createElement('details');d.className='tr-answer55';d.innerHTML=`<summary>Türkçeyi göster</summary><div lang="tr">${esc28(c.turkish||'')}</div>`;const anchor=ans.querySelector('.st-examples51,.st-info-visible51,.practice41');if(anchor)ans.insertBefore(d,anchor);else ans.appendChild(d);}
+ if(!ans.querySelector('.tr-answer55')){const d=document.createElement('details');d.className='tr-answer55';d.open=true;d.innerHTML=`<summary>Türkçe anlamı</summary><div lang="tr">${esc28(c.turkish||'')}</div>`;const anchor=ans.querySelector('.st-examples51,.st-info-visible51,.practice41');if(anchor)ans.insertBefore(d,anchor);else ans.appendChild(d);}
  // Hatırla sırasında da aktif hedef seçilebilir; örnek cümle ekleme v51 aynen kalır.
  if(!ans.querySelector('.recall-goal55')){const row=document.createElement('div');row.className='recall-goal55';row.innerHTML='<span>Bu ifadeyi konuşurken kullanmak istiyorum.</span>'+goalButton55(c,true);ans.appendChild(row);}
 };
