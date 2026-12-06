@@ -1051,6 +1051,7 @@ input[type="file"] { display: none; }
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 12px;
 }
+.time-stat-average { grid-column: 1 / -1; }
 .time-stat-val { font-size:calc(22px * var(--ui-scale)); font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .time-stat-lbl { font-size:calc(11px * var(--ui-scale)); color: var(--text3); margin-top: 3px; }
 .time-bar-row { display: flex; gap: 6px; align-items: flex-end; height: 80px; }
@@ -2615,7 +2616,9 @@ function renderProgress() {
 
 function renderTimeStats() {
   const todaySec = getTodaySeconds();
-  const totalSec = getTotalSeconds() + (sessionStart ? Math.round((Date.now()-sessionStart)/1000) : 0);
+  const todayKey = todayStr();
+  const totalSec = getTotalSeconds() - (timeLog[todayKey] || 0) + todaySec;
+  const workedDays = Object.entries(timeLog).filter(([day, seconds]) => day !== todayKey && seconds > 0).length + Number(todaySec > 0);
 
   // Son 7 günün süresi
   const last7 = Array.from({length:7}, (_,i) => {
@@ -2634,6 +2637,10 @@ function renderTimeStats() {
       <div class="time-stat-card">
         <div class="time-stat-val">${formatDuration(totalSec)}</div>
         <div class="time-stat-lbl">Toplam</div>
+      </div>
+      <div class="time-stat-card time-stat-average">
+        <div class="time-stat-val">${workedDays ? formatDuration(Math.round(totalSec / workedDays)) : '—'}</div>
+        <div class="time-stat-lbl">Günlük ortalama · ${workedDays ? workedDays + ' gün üzerinden' : 'Henüz süre kaydı yok'}</div>
       </div>
     </div>
     <div style="margin-top:12px;">
