@@ -1086,6 +1086,9 @@ input[type="file"] { display: none; }
   font-size:calc(11px * var(--ui-scale)); font-family: var(--mono);
   border: 1px solid transparent;
 }
+button.cal-day { cursor: pointer; touch-action: manipulation; }
+button.cal-day:focus-visible, button.cal-day[aria-pressed="true"] { outline: 2px solid var(--text2); outline-offset: -3px; }
+.cal-day-detail:not(:empty) { margin-top: 8px; color: var(--text2); font-size: calc(12px * var(--ui-scale)); }
 .cal-day.empty { background: transparent; border: none; }
 .cal-day.no-activity { background: var(--bg3); color: var(--text3); }
 .cal-day.worked-1 { background: #1a3060; color: #90b8ff; border-color: #2a4080; }
@@ -1098,7 +1101,6 @@ input[type="file"] { display: none; }
 [data-theme="light"] .cal-day.worked-2 { background: #b0c8ff; color: #0a2060; border-color: #80a8ff; }
 [data-theme="light"] .cal-day.worked-3 { background: #80a8ff; color: #fff; border-color: #4f7cff; }
 [data-theme="light"] .cal-day.worked-4 { background: var(--accent); color: #fff; }
-.cal-day-count { display: none; }
 .cal-legend {
   display: flex; gap: 10px; align-items: center; margin-top: 10px;
   font-size:calc(10px * var(--ui-scale)); color: var(--text3); font-family: var(--mono); flex-wrap: wrap;
@@ -2618,7 +2620,7 @@ function renderTimeStats() {
   // Son 7 günün süresi
   const last7 = Array.from({length:7}, (_,i) => {
     const d = new Date(); d.setDate(d.getDate()-i);
-    return timeLog[d.toISOString().slice(0,10)] || 0;
+    return timeLog[progressDayKey(d)] || 0;
   }).reverse();
   const maxSec = Math.max(...last7, 1);
 
@@ -2658,6 +2660,28 @@ function renderTimeStats() {
 // ── Aylık takvim ──
 let calViewYear = new Date().getFullYear();
 let calViewMonth = new Date().getMonth(); // 0-11
+let selectedCalendarDay = '';
+
+function progressDayKey(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function progressDayLabel(date, key, count, isToday) {
+  const name = date.toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'});
+  const seconds = isToday ? getTodaySeconds() : timeLog[key] || 0;
+  const duration = seconds ? formatDuration(seconds) : 'Süre kaydı yok';
+  return `${name} · ${duration} · ${count} aktivite`;
+}
+
+function selectCalendarDay(button) {
+  selectedCalendarDay = button.dataset.day;
+  const previous = button.parentElement.querySelector('[aria-pressed="true"]');
+  previous?.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', 'true');
+  document.getElementById('cal-day-detail').textContent = button.title;
+}
 
 function calPrev() {
   calViewMonth--;
@@ -2686,16 +2710,14 @@ function renderCalendarView() {
   let startOffset = firstDay.getDay() - 1;
   if (startOffset < 0) startOffset = 6;
 
-  const isCurrentMonth = calViewYear === now.getFullYear() && calViewMonth === now.getMonth();
-  const isFutureMonth = calViewYear > now.getFullYear() || (calViewYear === now.getFullYear() && calViewMonth > now.getMonth());
-
+  let selectedLabel = '';
   let cells = '';
   // Boş hücreler
   for (let i = 0; i < startOffset; i++) cells += `<div class="cal-day empty"></div>`;
   // Gün hücreleri
   for (let d = 1; d <= daysInMonth; d++) {
     const dateObj = new Date(calViewYear, calViewMonth, d);
-    const key = dateObj.toISOString().slice(0,10);
+    const key = progressDayKey(dateObj);
     const count = activityLog[key] || 0;
     const isTodayCell = key === todayKey;
     const isFuture = dateObj > now && !isTodayCell;
@@ -2709,8 +2731,15 @@ function renderCalendarView() {
     else cls += ' worked-1';
     if (isTodayCell) cls += ' today';
 
-    const countHtml = count > 0 && !isFuture ? `<div class="cal-day-count">${count}</div>` : '';
-    cells += `<div class="${cls}" title="${key}: ${count} aktivite"><div>${d}</div>${countHtml}</div>`;
+    if (isFuture) {
+      cells += `<div class="${cls}">${d}</div>`;
+      continue;
+    }
+    const label = progressDayLabel(dateObj, key, count, isTodayCell);
+    const selected = key === selectedCalendarDay;
+    if (selected) selectedLabel = label;
+    cells += `<button type="button" class="${cls}" data-day="${key}" title="${label}" aria-label="${label}"
+      aria-pressed="${selected}" onclick="selectCalendarDay(this)">${d}</button>`;
   }
 
   const canNext = !(calViewYear === now.getFullYear() && calViewMonth >= now.getMonth());
@@ -2727,6 +2756,7 @@ function renderCalendarView() {
       ${dayLabels.map(l => `<div class="cal-day-label">${l}</div>`).join('')}
       ${cells}
     </div>
+    <div id="cal-day-detail" class="cal-day-detail" role="status">${selectedLabel}</div>
     <div class="cal-legend">
       <span class="cal-legend-dot" style="background:var(--bg3);border:1px solid var(--border)"></span>Boş
       <span class="cal-legend-dot" style="background:color-mix(in srgb, var(--accent) 25%, var(--bg3))"></span>1
@@ -2753,7 +2783,7 @@ function renderHeatmap() {
   const dayLabels = ['Paz','Pts','Sal','Çar','Per','Cum','Cmt'];
 
   let cells = days.map(d => {
-    const key = d.toISOString().slice(0,10);
+    const key = progressDayKey(d);
     const count = activityLog[key] || 0;
     const isToday = key === todayStr();
     let lvl = 0;
@@ -2762,7 +2792,7 @@ function renderHeatmap() {
     else if (count >= 2) lvl = 2;
     else if (count >= 1) lvl = 1;
     const cls = `hm-cell${lvl>0?' hm-'+lvl:''}${isToday?' today':''}`;
-    const label = d.toLocaleDateString('tr-TR', {day:'numeric', month:'short'}) + ': ' + count + ' aktivite';
+    const label = progressDayLabel(d, key, count, isToday);
     return `<div class="${cls}" title="${label}"></div>`;
   }).join('');
 
