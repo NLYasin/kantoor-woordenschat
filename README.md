@@ -1,0 +1,27 @@
+# Kantoor Woordenschat
+
+Sosyal danışmanlık ofisinde kullanılan Hollandaca kelime ve kalıpları kartlarla çalışmak için bir PWA. Hatırla bölümünde kullanıcı cevabı kendisi üretir, sesli tekrarda söyleyiş çalışır. Werktaal bölümünde işyeri konuşmalarını dinler ve yanıt verme alıştırması yapar.
+
+## Uygulamayı çalıştırma ve yayımlama
+
+Derleme adımı yoktur. Depo kökünü statik dosya olarak sun. Yerel deneme için Python kuruluysa kökte `python -m http.server 8000` çalıştır ve `http://localhost:8000/` adresini aç. Yayında HTTPS kullan. Aşağıdaki dosyaları dizin yapısını koruyarak birlikte yayımla.
+
+| Dosya | Görevi |
+|---|---|
+| [index.html](index.html) | Ana ekranlar, kartlar, ilerleme kayıtları ve Supabase bağlantısı |
+| [werktaal-v57.css](werktaal-v57.css) | İşyeri alıştırmalarının görünümü |
+| [werktaal-inhoud-v56.js](werktaal-inhoud-v56.js) ve [werktaal-redactie-v56.js](werktaal-redactie-v56.js) | Alıştırma içeriği ve içerik düzenlemeleri |
+| [werktaal-v57.js](werktaal-v57.js) ve [werktaal-kantoor-v57.js](werktaal-kantoor-v57.js) | Alıştırma akışı ve ana uygulamayla bağlantısı |
+| [manifest.json](manifest.json), [sw.js](sw.js) ve kökteki ikonlar | Ana ekrana kurulum ve çevrimdışı açılış |
+
+Werktaal dosyalarının yükleme sırasını `index.html` belirler. Bu beş CSS/JS dosyası `sw.js` içindeki `ASSETS` listesinde de bulunur. Dosya değiştirirken iki listeyi birlikte kontrol et. Uygulama önbelleğinin anahtarı `woordenschat-v60`, hatırlatma ayarlarının önbelleği `kv-reminder` olarak tanımlıdır.
+
+## Kayıtlar ve güncelleme kontrolü
+
+Kartlar, ilerleme ve uygulama durumu için Supabase'de `cards`, `progress` ve `app_state` kullanılır. Güncellemeden önce Ayarlar'dan yedek al. Çevrimdışıyken bekleyen kayıtların eşitlenmesi için bağlantı geri geldiğinde uygulamayı aç.
+
+1. Çevrimiçiyken bir Werktaal alıştırması aç. Service worker kurulduktan sonra uygulamayı çevrimdışı yeniden açıp alıştırma içeriğini kontrol et.
+2. Türkçe anlamı kayıtlı bir kartta Hatırla cevabını aç. Hollandaca ifade ile Türkçe anlamın birlikte göründüğünü doğrula.
+3. Takvimde süre kaydı olan bir günü aç. Günlük ortalamanın yalnızca pozitif süre kaydı bulunan günler üzerinden hesaplandığını kontrol et.
+
+[Tasarım kuralları](DESIGN.md) · [Son değişiklikler](CHANGELOG.md) · [v28 geçiş ve test notları](README-v28.md)

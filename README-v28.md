@@ -1,5 +1,7 @@
 # Kantoor Woordenschat v28
 
+> **Arşiv · v28.** Aşağıdaki yükleme adımları, dosya adları, önbellek ve test sonuçları 2 Ekim 2026 tarihli pakete aittir. Bugünkü kurulum için [güncel kılavuzu](README.md), sonraki gelişmeler için [değişiklik geçmişini](CHANGELOG.md) kullan.
+
 Tasarım ve öğrenme akışı güncellemesi · 2 Ekim 2026
 
 ## Mevcut uygulamaya yükleme

@@ -1,5 +1,11 @@
 # Kantoor Woordenschat — Tasarım Kuralları
 
+## Güncel davranışlar
+
+- Hatırla akışında kullanıcı cevabı açtığında, kartın kayıtlı Türkçe anlamı Hollandaca ifadeyle birlikte gösterilir.
+- Takvimde süre kaydı bulunan bir günün ayrıntıları o günün çalışma süresini gösterir. Günlük ortalama yanında hesaba katılan gün sayısı yazılır. Süre kaydı yoksa boş durum metni gösterilir.
+- Werktaal ekranları ayrı bir stil dosyası ve JavaScript modülleri kullanır. Etkin dosyalar ve yükleme bilgileri [güncel kılavuzda](README.md) listelenir.
+
 Bu dosya, Woordenschat (sociaal raadsman ofisi için Hollandaca kelime kartları PWA'sı) arayüzünde yapılan her değişikliğin uyması gereken kuralları tanımlar. Goed Bezig ile aynı aileden; kaynaklar Anthropic `frontend-design`, `taste-skill` ve `design-dna` incelemesi. Yalnızca bir **ürün arayüzüne** uyan kurallar alındı.
 
 ## 1. Kimlik ve renk — Delfts ailesi, gracht groen (v2)
