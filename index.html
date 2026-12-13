@@ -3941,13 +3941,11 @@ function startStudy(keys) {
   document.getElementById('st-session').style.display = '';
   document.getElementById('st-finish').style.display = 'none';
   document.getElementById('st-overlay').classList.add('show');
-  document.body.style.overflow = 'hidden';
   stRender();
 }
 function closeStudy() {
   stopAllAudio();
   document.getElementById('st-overlay').classList.remove('show');
-  document.body.style.overflow = '';
   st = null;
   updateStats();
   if (currentScreen === 'tekrar') renderTekrar();
@@ -6031,8 +6029,8 @@ function tdCollect35(r) {
 }
 // v36: 1. dokunuş ilk harfler, 2. dokunuş tam Hollandaca, 3. dokunuş yeniden gizler
 function tdStep35(el) { const st = ((parseInt(el.dataset.st, 10) || 0) + 1) % 3; el.dataset.st = st; el.classList.toggle('open', st === 2); }
-function openToday35() { document.getElementById('td35-overlay').classList.add('show'); document.body.style.overflow = 'hidden'; renderToday35(); }
-function closeToday35() { document.getElementById('td35-overlay').classList.remove('show'); document.body.style.overflow = ''; }
+function openToday35() { document.getElementById('td35-overlay').classList.add('show'); renderToday35(); }
+function closeToday35() { document.getElementById('td35-overlay').classList.remove('show'); }
 function setTdRange35(r) { tdRange35 = r; renderToday35(); }
 function setTdShow35(v) { tdShow35 = v; renderToday35(); }
 function firstLetters35(s) { return String(s).replace(/[\p{L}\p{N}]+/gu, w => { const a = Array.from(w); return a[0] + a.slice(1).map(() => '_').join(''); }); }
@@ -6704,9 +6702,9 @@ function openLater39(){
     ov.innerHTML = `<div class="later-wrap"><div class="later-top"><button class="later-close" onclick="closeLater39()" aria-label="Kapat">${ic('x')}</button><h2>Sonra bak</h2></div><div id="later-body"></div></div>`;
     document.body.appendChild(ov);
   }
-  ov.classList.add('show'); document.body.style.overflow = 'hidden'; renderLater39();
+  ov.classList.add('show'); renderLater39();
 }
-function closeLater39(){ const ov = document.getElementById('later-ov'); if (ov) ov.classList.remove('show'); document.body.style.overflow = ''; renderLaterEntry39(); }
+function closeLater39(){ const ov = document.getElementById('later-ov'); if (ov) ov.classList.remove('show'); renderLaterEntry39(); }
 function setLater39Filter(f){ later39Filter = f; renderLater39(); }
 function later39Field(id, f, v){ const m = later39Get(); if (!m[id]) return; m[id] = Object.assign({}, m[id], { [f]:v, u:Date.now() }); later39Save(m); }
 function later39Remove(id){ const m = later39Get(); if (!m[id]) return; m[id] = Object.assign({}, m[id], { d:1, u:Date.now() }); later39Save(m); renderLater39(); updateLater39(); }
@@ -8400,6 +8398,35 @@ dayStr35=function(offset){const d=new Date();d.setDate(d.getDate()-offset);retur
 .del61:focus-visible{outline:3px solid var(--accent)}
 .pair61{display:flex;align-items:center;gap:6px}.pair61>:first-child{min-width:0;flex:1}
 .prod-list55,.prod-counter55,.editor-foot,.card-top44,.later-head,.sesli-row{flex-wrap:wrap}
+
+/* Sayfa normal akışta kayar. Arka planı yalnızca görünür bir oturum kilitler. */
+html { overflow-y: auto; }
+html:has(.st-overlay.show, .later-ov.show) { overflow: hidden; }
+#screen-cards .card44 { touch-action: pan-y pinch-zoom; }
+
+/* İşaretli kartların kısa görünümünde başlık ve durum düğmeleri kalır. */
+.card44:not(.expanded):has(.btn-known.known, .goal-active55) {
+  background: color-mix(in srgb, var(--green-bg) 55%, var(--bg2));
+  border-color: var(--green-border);
+}
+.card44:not(.expanded):has(.goal-active55) {
+  background: color-mix(in srgb, var(--blue-bg) 55%, var(--bg2));
+  border-color: var(--blue-border);
+}
+.card44:not(.expanded):has(.btn-known.known, .goal-active55) .card-main44 {
+  padding-block: 8px;
+}
+.card44:not(.expanded):has(.btn-known.known, .goal-active55) .card-top44 {
+  margin-bottom: 4px;
+}
+.card44:not(.expanded):has(.btn-known.known, .goal-active55)
+  :is(.card-uitleg45, .card-primary-actions44, .card-turkish44) {
+  display: none;
+}
+.card44:not(.expanded):has(.btn-known.known, .goal-active55) .card-footer44 {
+  padding-block: 6px;
+  flex-wrap: wrap;
+}
 </style>
 <script>
 function removeButton61(id){
