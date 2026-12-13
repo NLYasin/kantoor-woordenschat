@@ -2058,7 +2058,7 @@ body { zoom:1 !important; }
     </div></details>
    </div>
   </div>
-  <div class="editor-foot"><div id="editor-status" role="status"></div><button type="button" class="btn-settings" id="editor-draft" onclick="saveDraftFromEditor()">Taslak kaydet</button><button type="submit" class="btn-cta" id="editor-save">Not al</button></div>
+  <div class="editor-foot"><span id="editor-remove61"></span><div id="editor-status" role="status"></div><button type="button" class="btn-settings" id="editor-draft" onclick="saveDraftFromEditor()">Taslak kaydet</button><button type="submit" class="btn-cta" id="editor-save">Not al</button></div>
  </form>
 </dialog>
 <div id="v28-toast" class="v28-toast" role="status" hidden></div>
@@ -2089,7 +2089,7 @@ body { zoom:1 !important; }
           <div class="st-lbl">Nederlands</div>
           <div class="st-nl" id="st-nl" lang="nl"></div><div class="st-feedback" id="st-feedback" role="status"></div>
           <button class="st-tool" id="st-listen" onclick="stSpeak(this)"><svg class="ic"><use href="#i-volume"/></svg>Dinle</button>
-          <button class="st-tool st-trash40" id="st-trash" onclick="stTrash40()" title="Bu kartı çöp kutusuna taşı"><svg class="ic"><use href="#i-trash"/></svg>Çöpe at</button>
+          <button class="st-tool st-trash40" id="st-trash" onclick="stTrash40()" title="Bu kartı çöp kutusuna taşı"><svg class="ic"><use href="#i-trash"/></svg>Sil</button>
         </div>
         <div class="st-hint" id="st-hint" lang="nl" style="display:none"></div>
         <div class="st-say" id="st-say"><svg class="ic"><use href="#i-microphone"/></svg>Anlamını içinden söyle, sonra kontrol et</div>
@@ -3829,7 +3829,7 @@ function renderSesli() {
           <div class="sesli-meta" id="said-${c.id}">${saidText(r)}</div>
         </div>
         <button class="btn-speak icon-only" onclick="speakCard28(event,${c.id})" title="Dinle" aria-label="Dinle">${ic('volume')}</button>
-        <button class="btn-said" onclick="markSaid(event, ${c.id})">${ic('repeat')}Tekrar ettim</button>
+        <button class="btn-said" onclick="markSaid(event, ${c.id})">${ic('repeat')}Tekrar ettim</button>${removeButton61(c.id)}
       </div>`).join('');
     if (list.length > sesliLimit) h += `<button class="btn-more" onclick="sesliLimit += 40; renderSesli()">Daha fazla göster (${list.length - sesliLimit})</button>`;
   }
@@ -5114,7 +5114,7 @@ function field28(id){return document.getElementById('ed-'+id);}
 function todayLabel28(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');}
 function openEditor(id=null,draftKey=null){
  const c=id?CARDS.find(x=>x.id===id):null, draft=draftKey?rows28[draftKey]:null, data=c||draft?.fields||{};
- editor28={id,draftKey};document.getElementById('editor-form').reset();
+ editor28={id,draftKey};document.getElementById('editor-remove61').innerHTML=c?removeButton61(c.id):'';document.getElementById('editor-form').reset();
  document.getElementById('editor-title').textContent=c?'Kartı düzenle':draft?'Notu tamamla':'Kelime ekle';
  document.getElementById('editor-status').textContent='';
  document.getElementById('ed-tema').innerHTML=TEMAS.map(t=>`<option value="${t.id}">${esc28(t.label)}</option>`).join('');
@@ -6041,12 +6041,12 @@ function renderToday35() {
   const d = tdCollect35(tdRange35), total = d.studied.length + d.said.length;
   const gl = { bilmedim: ['Hatırlamadım', 'r'], zor: ['İpucuyla', 'o'], bildim: ['Kendim', 'g'] };
   const seg = (id, l) => `<button class="${tdRange35 === id ? 'on' : ''}" onclick="setTdRange35('${id}')">${l}</button>`;
-  const row = (c, extra) => `<button class="td35-row${tdShow35 ? ' open' : ''}" data-st="${tdShow35 ? 2 : 0}" onclick="tdStep35(this)">
+  const row = (c, extra) => `<div class="pair61"><button class="td35-row${tdShow35 ? ' open' : ''}" data-st="${tdShow35 ? 2 : 0}" onclick="tdStep35(this)">
       <span class="td35-tr">${esc28(c.turkish || '')}</span>
       <span class="td35-nl" lang="nl">${esc28(c.dutch)}</span>
       <span class="td35-hint" lang="nl">${esc28(firstLetters35(c.dutch))}</span>
       <span class="td35-tap">Hollandacası gizli · ipucu için dokun</span>
-      <span class="td35-meta">${c.type === 'zin' ? 'Cümle' : c.type === 'uitdrukking' ? 'Deyim' : 'Kelime'}${extra}</span></button>`;
+      <span class="td35-meta">${c.type === 'zin' ? 'Cümle' : c.type === 'uitdrukking' ? 'Deyim' : 'Kelime'}${extra}</span></button>${removeButton61(c.id)}</div>`;
   let h = `<div class="td35-seg" role="group" aria-label="Gün">${seg('today', 'Bugün')}${seg('yesterday', 'Dün')}${seg('week', 'Son 7 gün')}</div>
     <div class="td35-sum"><b>${total}</b> farklı kart${tdRange35 === 'week' ? ' bu hafta' : tdRange35 === 'yesterday' ? ' dün' : ' bugün'}</div>
     <div class="td35-tip">${ic('pin')}<span>Önce deftere aklından yaz. Sonra kontrol et: bir dokunuş ilk harfleri, ikinci dokunuş Hollandacanın tamamını gösterir.</span></div>
@@ -6256,7 +6256,7 @@ function listen41RenderFound(){
   const t=norm28(listenSearchText41),chosen=new Set((listenSelection41.ids||[]).map(String));
   const eligible=CARDS.filter(listenable37);
   const found=t?eligible.filter(c=>norm28(c.dutch).includes(t)||norm28(c.turkish).includes(t)):[];
-  el.innerHTML=t?(found.length?found.slice(0,35).map(c=>`<label class="listen-one41"><input type="checkbox" ${chosen.has(String(c.id))?'checked':''} onchange="listen41Pick('ids',${Number(c.id)})"><span lang="nl">${esc28(c.dutch)}</span></label>`).join(''):'<div class="listen-hint41">Eşleşen cümle bulunamadı.</div>'):
+  el.innerHTML=t?(found.length?found.slice(0,35).map(c=>`<div class="pair61"><label class="listen-one41"><input type="checkbox" ${chosen.has(String(c.id))?'checked':''} onchange="listen41Pick('ids',${Number(c.id)})"><span lang="nl">${esc28(c.dutch)}</span></label>${removeButton61(c.id)}</div>`).join(''):'<div class="listen-hint41">Eşleşen cümle bulunamadı.</div>'):
     `<div class="listen-hint41">Kart seçmek için Hollandaca veya Türkçe birkaç harf yaz. ${chosen.size} kart elle seçildi.</div>`;
 }
 const oldGetListenScopeCards41=getListenScopeCards;
@@ -6726,7 +6726,7 @@ function renderLater39(){
       const c = later39Card(k), e = m[k], ans = (e.ans || '').trim();
       h += `<div class="later-item" data-k="${esc28(k)}"><div class="later-head"><input type="checkbox" class="later-sel" value="${esc28(k)}" onchange="later39UpdSel()"${ans ? '' : ' checked'}>
         <div class="later-txt"><div class="later-nl" lang="nl">${esc28(c.dutch)}</div><div class="later-tr">${esc28(c.turkish || '')}</div><div class="later-type">${LATER39_TYPE[c.type] || c.type || ''}</div></div>
-        <button class="later-ico" onclick="later39Remove('${esc28(k)}')" title="Listeden çıkar">${ic('trash')}</button></div>
+        ${removeButton61(c.id)}<button class="later-ico" aria-label="Yalnızca Sonra bak listesinden çıkar" onclick="later39Remove('${esc28(k)}')" title="Listeden çıkar">×</button></div>
         <input class="later-note" type="text" placeholder="Ne soracaksın? (ör. merken ile farkı?)" value="${esc28(e.note || '')}" onchange="later39Field('${esc28(k)}','note',this.value)">
         <details class="later-ans"${ans ? ' open' : ''}><summary>${ans ? 'Cevap / notlarım' : 'Cevabı yapıştır'}</summary><textarea rows="${ans ? 6 : 3}" placeholder="Claude'un cevabını buraya yapıştır" onchange="later39Field('${esc28(k)}','ans',this.value)">${esc28(e.ans || '')}</textarea></details></div>`;
     });
@@ -6858,7 +6858,7 @@ listenPatchPlayback = function() {
   if (row && !document.getElementById('listen-trash')) {
     const b = document.createElement('button');
     b.id = 'listen-trash'; b.type = 'button'; b.className = 'later-btn trash40';
-    b.title = 'Bu kartı çöp kutusuna taşı'; b.innerHTML = ic('trash') + '<span>Çöpe at</span>';
+    b.title = 'Bu kartı çöp kutusuna taşı'; b.innerHTML = ic('trash') + '<span>Sil</span>';
     b.onclick = listenTrash40; row.appendChild(b);
   }
 };
@@ -7103,7 +7103,7 @@ renderCard=function(c){
   const cls=c.type==='zin'?'zin':c.type==='uitdrukking'?'uitdrukking':c.isLegal?'juridisch':'woord';
   const hasTranslation=String(c.turkish||'').trim();
   return `<article class="card card44 card-tappable52 ${expanded?'expanded':''}" id="card-${c.id}" tabindex="0" aria-label="${esc28(c.dutch)} — kart ayrıntıları" onclick="cardTap52(event,${c.id})" onpointerdown="cardPointerDown52(event)" onpointermove="cardPointerMove52(event)" onkeydown="cardKey52(event,${c.id})">
-    <div class="card-main44"><div class="card-top44"><span class="badge badge-${cls}">${label}</span><div class="card-top-right52"><span class="card-date44">${esc28(formatDateLabel(c.date||''))}</span><button type="button" class="card-chevron52" aria-label="${expanded?'Kart ayrıntılarını kapat':'Kart ayrıntılarını aç'}" aria-expanded="${expanded}" aria-controls="body-${c.id}" onclick="cardToggleButton52(event,${c.id})"><span aria-hidden="true">${expanded?'⌃':'⌄'}</span></button></div></div>
+    <div class="card-main44"><div class="card-top44"><span class="badge badge-${cls}">${label}</span><div class="card-top-right52"><span class="card-date44">${esc28(formatDateLabel(c.date||''))}</span>${removeButton61(c.id)}<button type="button" class="card-chevron52" aria-label="${expanded?'Kart ayrıntılarını kapat':'Kart ayrıntılarını aç'}" aria-expanded="${expanded}" aria-controls="body-${c.id}" onclick="cardToggleButton52(event,${c.id})"><span aria-hidden="true">${expanded?'⌃':'⌄'}</span></button></div></div>
     <div class="card-dutch card-dutch44" lang="nl">${esc28(c.dutch)}</div>
     ${String(c.uitleg||'').trim()?`<div class="card-uitleg45" lang="nl"><span class="card-uitleg-label45">Hollandaca açıklama</span><p>${esc28(c.uitleg)}</p></div>`:''}
     <div class="card-primary-actions44"><button type="button" class="card-trans-btn44" aria-expanded="${trVisible}" onclick="toggleTurkish44(event,${c.id})">${trVisible?'✓ Türkçeyi gizle':'Türkçeyi göster'}</button><button type="button" class="card-audio-btn44" onclick="speakCard28(event,${c.id})" aria-label="Hollandaca dinle">${ic('volume')} Dinle</button></div>
@@ -7112,7 +7112,7 @@ renderCard=function(c){
     ${c._needsReview?'<div class="quality-label">İfade kontrol bekliyor</div>':''}
     ${sr?`<div class="sr-status ${sr.cls}">${sr.text}</div>`:''}
     <div class="card-body${expanded?' open':''}" id="body-${c.id}">${cardBodyHtml(c,'c')}
-      <div class="card-tools">${temaSelectHtml(c)}${laterBtn39(c.id,'later-link')}<button class="btn-link" onclick="openEditor(${c.id})">Düzenle</button><button class="btn-link" onclick="copyPhrase28(${c.id})">Kopyala</button><button class="btn-link danger" onclick="confirmDelete(event,${c.id})">Çöp kutusuna taşı</button></div>
+      <div class="card-tools">${temaSelectHtml(c)}${laterBtn39(c.id,'later-link')}<button class="btn-link" onclick="openEditor(${c.id})">Düzenle</button><button class="btn-link" onclick="copyPhrase28(${c.id})">Kopyala</button></div>
       <button type="button" class="card-bottom-close47" onclick="closeCardAtBottom47(${c.id})" aria-label="Kart ayrıntılarını kapat">${ic('x')} Ayrıntıları kapat</button>
     </div><div class="card-footer44"><span class="tema-chip" id="tchip-${c.id}">${esc28(TEMA_BY_ID[getTema(c)]?.label||'Diğer')}</span><button class="btn-known ${known?'known':''}" onclick="toggleKnown(event,${c.id})" ${!known&&!ready28(c)?'disabled':''}>${known?'✓ Çalışmada':c._needsReview?'Önce kontrol et':'+ Çalışmaya ekle'}</button></div>
   </article>`;
@@ -8211,7 +8211,7 @@ const showBefore55=showScreen;
 showScreen=function(name){if(currentScreen==='werk' && name!=='werk')Werktaal.stopAudio();if(currentScreen==='produce55'&&name!=='produce55'){stopAllAudio();produceSession55=null;}showBefore55(name);if(name==='werk')document.getElementById('nav-tekrar')?.classList.add('active');if(name==='produce55'){document.getElementById('nav-tekrar')?.classList.add('active');renderProduction55();}};
 function showProductionList55(){produceSession55=null;showScreen('produce55');}
 function startProduction55(ids){const toast=document.getElementById('v28-toast');if(toast)toast.hidden=true;const p=prodMap55(),q=Array.isArray(ids)?ids.map(id=>CARDS.find(c=>c.id===Number(id))).filter(c=>c&&goal55(c.id)==='active'&&ready28(c)&&dueProd55(c,p)):prodQueue55().slice(0,5);if(!q.length){showProductionList55();return;}produceSession55={queue:q.map(c=>c.id),i:0,answers:{},done:new Set()};showScreen('produce55');}
-function renderProduction55(){const el=document.getElementById('produce55');if(!el)return;const s=produceSession55,p=prodMap55();if(!s){const pool=activePool55().sort(compareCards42),due=prodQueue55();el.innerHTML=`<section class="prod-panel55"><h2>Kullanım hedeflerim</h2><p>Her hedef anlama listesinde de kalır. Burada sadece seçtiklerini kendin söylemeyi öğrenirsin. ✓ Kullan düğmesine tekrar basarak hedefi kaldırabilirsin; eski kayıtlar korunur.</p><button class="btn-cta" onclick="startProduction55()" ${!due.length?'disabled':''}>${due.length?`5'e kadar hazır kart çalış (${due.length} hazır)`:'Şu an üretim tekrarı hazır değil'}</button><button class="btn-settings" onclick="showScreen('cards');setGoalFilter55('all')">Kartlardan yeni hedef seç</button></section>${pool.map(c=>{const e=p.get(c.id),isDue=dueProd55(c,p);return `<div class="prod-list55"><div><b lang="nl">${esc28(c.dutch)}</b><small>${!e?'İlk üretim':isDue?'Tekrar zamanı geldi':`Sonraki: ${new Date(e.due).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`}</small></div>${isDue?`<button class="goal55 goal-active55" onclick="startProduction55([${c.id}])">Çalış</button>`:''}${goalButton55(c,true)}</div>`;}).join('')||'<p class="prod-empty55">Henüz aktif hedef yok. Kartlarım bölümünde işe uygun bir ifadeyi + Kullan ile seçebilirsin.</p>'}`;return;}
+function renderProduction55(){const el=document.getElementById('produce55');if(!el)return;const s=produceSession55,p=prodMap55();if(!s){const pool=activePool55().sort(compareCards42),due=prodQueue55();el.innerHTML=`<section class="prod-panel55"><h2>Kullanım hedeflerim</h2><p>Her hedef anlama listesinde de kalır. Burada sadece seçtiklerini kendin söylemeyi öğrenirsin. ✓ Kullan düğmesine tekrar basarak hedefi kaldırabilirsin; eski kayıtlar korunur.</p><button class="btn-cta" onclick="startProduction55()" ${!due.length?'disabled':''}>${due.length?`5'e kadar hazır kart çalış (${due.length} hazır)`:'Şu an üretim tekrarı hazır değil'}</button><button class="btn-settings" onclick="showScreen('cards');setGoalFilter55('all')">Kartlardan yeni hedef seç</button></section>${pool.map(c=>{const e=p.get(c.id),isDue=dueProd55(c,p);return `<div class="prod-list55"><div><b lang="nl">${esc28(c.dutch)}</b><small>${!e?'İlk üretim':isDue?'Tekrar zamanı geldi':`Sonraki: ${new Date(e.due).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`}</small></div>${isDue?`<button class="goal55 goal-active55" onclick="startProduction55([${c.id}])">Çalış</button>`:''}${goalButton55(c,true)}${removeButton61(c.id)}</div>`;}).join('')||'<p class="prod-empty55">Henüz aktif hedef yok. Kartlarım bölümünde işe uygun bir ifadeyi + Kullan ile seçebilirsin.</p>'}`;return;}
  if(s.i>=s.queue.length){el.innerHTML=`<section class="prod-panel55"><div class="eyebrow55">OTURUM SONU</div><h2>${s.done.size} / ${s.queue.length} kart değerlendirildi</h2><p>Bu sonuç yalnızca aktif kullanma planına işlendi. Anlama tarihlerin değişmedi.</p><button class="btn-cta" onclick="showProductionList55()">Kullanım hedeflerim</button>${s.queue.length?'<button class="btn-settings" onclick="prodMove55(-1)">← Son karta dön</button>':''}<button class="btn-settings" onclick="showScreen('tekrar')">Bugün ekranı</button></section>`;return;}
  const c=CARDS.find(x=>x.id===s.queue[s.i]);if(!c||goal55(c.id)!=='active'){s.i++;renderProduction55();return;}const a=s.answers[s.i]??(s.answers[s.i]={text:'',revealed:false,shownTR:false});
  const n=compactText44(c.dutch),u=String(c.uitleg||'').trim();const safe=u&&!compactText44(u).includes(n)&&compactText44(u)!==n;
@@ -8222,7 +8222,7 @@ function renderProduction55(){const el=document.getElementById('produce55');if(!
  const tr=`<button type="button" class="goal55" aria-expanded="${a.shownTR}" onclick="prodToggleTR55()">${a.shownTR?'Türkçeyi gizle':'Türkçeyi göster'}</button>${a.shownTR?`<div class="prod-tr55" lang="tr">${esc28(c.turkish)}</div>`:''}`;
  const question=`<div class="eyebrow55">${useCloze?'BAĞLAMDA HATIRLA':'HOLLANDACA İFADEYİ BUL'}</div><h2>${useCloze?'Vul de zin aan.':'Hoe zeg je dat?'}</h2>${prompt}${tr}<label class="prod-write55">İfadeyi bul ve bir cümlede kullan (sesli veya yazılı)<textarea id="prod-answer55" lang="nl" rows="2" placeholder="Mijn antwoord…" maxlength="1200" oninput="prodSaveText55(this.value)">${esc28(a.text)}</textarea></label><small class="prod-hint55">İstersen yalnızca sesli cevap ver; yazı zorunlu değil.</small><button class="btn-cta" onclick="prodReveal55()">Cevabı kontrol et</button>`;
  const feedback=`<div class="eyebrow55">HEDEF İFADE</div><div lang="nl" class="prod-target55">${esc28(c.dutch)}</div>${c.uitleg?`<div class="prod-clue55" lang="nl">${esc28(c.uitleg)}</div>`:''}<div class="prod-actions55"><button class="goal55" onclick="speakCard28(event,${c.id})">${ic('volume')} Dinle</button></div>${tr}${a.text.trim()?`<div class="prod-own55"><b>Senin cevabın</b><div lang="nl">${esc28(a.text)}</div></div>`:''}${exs.length?`<div class="prod-examples55"><b>Bağlam örnekleri</b>${exs.map(e=>`<p lang="nl">${esc28(e.nl)}</p>`).join('')}</div>`:''}<p>Hedef ifadeyi cevabı açmadan bulup uygun bir cümlede kullanabildiysen “Kendim kullandım”ı seç. Cevabı gördükten sonra yapabildiysen “Yardımla”yı seç.</p>${s.done.has(s.i)?'<div class="prod-saved55">✓ Değerlendirildi; tekrar kaydedilmez.</div>':`<div class="prod-grades55"><button onclick="prodGrade55('bilmedim')"><b>Çıkmadı</b><small>20 dk</small></button><button onclick="prodGrade55('zor')"><b>Yardımla</b><small>1 gün</small></button><button onclick="prodGrade55('bildim')"><b>Kendim kullandım</b><small>${fmtMins(prodIntervals55[Math.min(6,(Number(p.get(c.id)?.step)||0)+1)])}</small></button></div>`}`;
- el.innerHTML=`<div class="prod-counter55"><span>Aktif kullanım</span><strong>${s.i+1} / ${s.queue.length}</strong></div><div class="prod-bar55"><i style="width:${100*(s.i+1)/s.queue.length}%"></i></div><nav class="prod-nav55"><button class="st-navbtn53" onclick="prodMove55(-1)" ${s.i===0?'disabled':''}>← Geri</button><button class="st-navbtn53" onclick="prodMove55(1)">İleri →</button></nav><section class="prod-panel55">${a.revealed?feedback:question}</section><small class="prod-note55">Öz değerlendirme; otomatik telaffuz veya dilbilgisi puanı yok. Yazdığın cevap saklanmaz, yalnızca değerlendirmen kaydedilir. İleri ile geçersen tarih değişmez.</small>`;
+ el.innerHTML=`<div class="prod-counter55"><span>Aktif kullanım</span>${removeButton61(c.id)}<strong>${s.i+1} / ${s.queue.length}</strong></div><div class="prod-bar55"><i style="width:${100*(s.i+1)/s.queue.length}%"></i></div><nav class="prod-nav55"><button class="st-navbtn53" onclick="prodMove55(-1)" ${s.i===0?'disabled':''}>← Geri</button><button class="st-navbtn53" onclick="prodMove55(1)">İleri →</button></nav><section class="prod-panel55">${a.revealed?feedback:question}</section><small class="prod-note55">Öz değerlendirme; otomatik telaffuz veya dilbilgisi puanı yok. Yazdığın cevap saklanmaz, yalnızca değerlendirmen kaydedilir. İleri ile geçersen tarih değişmez.</small>`;
 }
 function prodSaveText55(value){const s=produceSession55;if(s?.answers[s.i])s.answers[s.i].text=value;}
 function prodToggleTR55(){const s=produceSession55;if(!s?.answers[s.i])return;s.answers[s.i].shownTR=!s.answers[s.i].shownTR;renderProduction55();}
@@ -8395,6 +8395,43 @@ dayStr35=function(offset){const d=new Date();d.setDate(d.getDate()-offset);retur
 <script src="werktaal-redactie-v56.js"></script>
 <script src="werktaal-v57.js"></script>
 <script src="werktaal-kantoor-v57.js"></script>
+<style>
+.del61{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:48px;color:var(--red);background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.del61:focus-visible{outline:3px solid var(--accent)}
+.pair61{display:flex;align-items:center;gap:6px}.pair61>:first-child{min-width:0;flex:1}
+.prod-list55,.prod-counter55,.editor-foot,.card-top44,.later-head,.sesli-row{flex-wrap:wrap}
+</style>
+<script>
+function removeButton61(id){
+ return '<button type="button" class="del61" aria-label="Kartı sil" onclick="remove61(event,'+Number(id)+')">'+ic('trash')+'Sil</button>';
+}
+const pending61=new Set();
+async function remove61(ev,id){
+ ev.preventDefault();ev.stopPropagation();
+ const card=CARDS.find(c=>c.id===id);
+ if(!card||pending61.has(id)||!confirm('“'+card.dutch+'” tüm kart listelerinden silinsin mi? Çöp kutusundan '+TRASH_DAYS+' gün içinde geri alabilirsin.'))return;
+ pending61.add(id);
+ try{
+  if(editor28?.id===id && document.getElementById('card-editor').open)closeEditor();
+  const task=deleteCard(id);
+  if(!CARDS.some(c=>c.id===id)){
+   if(currentScreen==='sesli')renderSesli();
+   if(currentScreen==='produce55'){
+    const s=produceSession55;
+    if(s&&s.queue[s.i]===id){s.queue.splice(s.i,1);s.done.delete(id);const a={};for(const [k,v] of Object.entries(s.answers))if(+k!==s.i)a[+k>s.i?k-1:k]=v;s.answers=a;stopAllAudio();}
+    renderProduction55();
+   }
+   if(document.getElementById('td35-overlay')?.classList.contains('show'))renderToday35();
+   if(document.getElementById('later-ov')?.classList.contains('show'))renderLater39();
+   updateLater39();
+   if(listenSelection41.ids?.some(x=>Number(x)===id)){listenSelection41.ids=listenSelection41.ids.filter(x=>Number(x)!==id);listen41PersistSelection();}
+   if(currentScreen==='listen'&&document.getElementById('listen-found41'))renderListenScreen();
+   if(currentScreen==='tekrar')renderTekrar();
+  }
+  await task;
+ }finally{pending61.delete(id);}
+}
+</script>
 <script>initSecure41();</script>
 </body>
 </html>
