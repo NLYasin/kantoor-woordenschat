@@ -41,7 +41,7 @@ Bu dosya, Woordenschat (sociaal raadsman ofisi için Hollandaca kelime kartları
 ## 3. Yoğunluk ve düzen
 
 - Yoğunluk kadranı 5–6. Kart listesi sıkı, ilerleme kartları nefes alır.
-- Alt navigasyon 4 öğe: Kartlar, Hatırla, Sesli tekrar, İlerleme (Gazete modu v27'de kaldırıldı; "GAZETE dd/mm" tarihli kartlar tarih grubu olarak durur). Ayarlar üst çubuktaki dişli düğmesinde, Dinle Sesli tekrar ekranında. Aktif öğe `--accent`.
+- v63 alt menü sırası Bugün, Kartlar, İş pratiği, Sesli, İlerleme. İş diyaloğunda İş pratiği, dinleme oynatıcısında Sesli etkin kalır. Ayarlar açıldığı ekrana döner. Konuşma üretimi ve Hatırla puanları ayrı tutulur.
 - Tarih grupları akordeon; ilk açılışta en yeni grup açık, diğerleri kapalı. Sonraki açılışlarda kullanıcının grup tercihi korunur.
 - Kart düzeni: rozet + Hollandaca + tercih edilen açıklama üstte; altta ses, tema, "Çalışmaya ekle". Düzenleme, kopyalama, tema seçimi ve silme detayda. Filtreler açılır bölümde. Arama çalışmadaki kartları da kapsar.
 
