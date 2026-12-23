@@ -1,5 +1,12 @@
 # Kantoor Woordenschat değişiklik geçmişi
 
+## v64 · Tasarım stüdyosu
+
+- Bugün için geçişli hedef paneli ve üç simge stili. Kartlar için Odak, Defter ve Kompakt. Geniş ekranda isteğe bağlı iki sütun.
+- Ayarlar → Tasarım stüdyosu üzerinden renk, hareket, yazı, köşe, gölge, boşluk ve zemin seçilir. Varsayılan Laguna, 3B, Odak ve yumuşak geçiştir.
+- [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets) deposundan dokuz 3B PNG ve MIT lisansı studio-v64.css içinde. Diğer simgeler mevcut SVG setindendir. Yeni JavaScript bağımlılığı yok.
+- v63 görünümüne dön düğmesi yalnız stil seçimlerini devreden çıkarır. v64 tercihleri kv_appearance64 içinde cihazda tutulur. Kart verisi ve tekrar algoritması değişmedi.
+
 ## v63 · Günlük öğrenme akışı
 
 - Bugün için kısa tur önerisi, ayrı İş pratiği sekmesi, oturum sonunda sonraki adım, Ayarlar’dan doğru ekrana dönüş, erişilebilir pencere denetimleri.
