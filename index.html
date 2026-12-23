@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kantoor Woordenschat · v64</title>
+<title>Kantoor Woordenschat · v65</title>
 
 <!-- App-achtig gedrag: voeg toe aan beginscherm (iOS & Android) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -256,7 +256,7 @@ body {
   color: var(--text2);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s;
+  transition:background-color .15s,color .15s,border-color .15s,transform .15s;
 }
 .fbtn.active {
   background: var(--accent);
@@ -595,7 +595,7 @@ body {
   font-family: var(--font); font-size:calc(12px * var(--ui-scale)); padding: 5px 12px; min-height: 36px;
   border-radius: 7px; border: 1px solid var(--border2);
   background: transparent; color: var(--accent); cursor: pointer;
-  display: flex; align-items: center; gap: 5px; transition: all 0.15s;
+  display: flex; align-items: center; gap: 5px; transition:background-color .15s,color .15s,border-color .15s,transform .15s;
 }
 .btn-repeat:active { opacity: 0.7; }
 
@@ -750,7 +750,7 @@ input[type="file"] { display: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   border-radius: 8px; border: 1px solid var(--border2);
   background: var(--bg3); color: var(--text2); cursor: pointer;
-  transition: all 0.15s; white-space: nowrap;
+  transition:background-color .15s,color .15s,border-color .15s,transform .15s; white-space: nowrap;
 }
 .fs-btn { flex: 1; text-align: center; }
 .theme-btn.active, .fs-btn.active {
@@ -786,7 +786,7 @@ input[type="file"] { display: none; }
   font-family: var(--font); font-size:calc(12px * var(--ui-scale)); padding: 5px 10px; min-height: 36px;
   border-radius: 7px; border: 1px solid var(--border2);
   background: transparent; color: var(--accent); cursor: pointer;
-  display: flex; align-items: center; gap: 4px; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px; transition:background-color .15s,color .15s,border-color .15s,transform .15s;
   flex-shrink: 0;
 }
 .btn-speak:active { opacity: 0.7; }
@@ -1846,9 +1846,15 @@ SOFTWARE.
     <span class="tc"></span>
   </div>
 
-  <section id="studio64" class="settings-section"><h3>Tasarım stüdyosu</h3><p>Tercihler bu cihazda saklanır.</p><div class="grid64"><label>Renk<select name="palette"><option value="lagoon">Laguna</option><option value="plum">Mor</option><option value="terra">Kiremit</option></select></label><label>Simgeler<select name="icons"><option value="volume">3B</option><option value="color">Renkli</option><option value="line">Çizgisel</option></select></label><label>Kart biçimi<select name="format"><option value="focus">Odak</option><option value="note">Defter</option><option value="compact">Kompakt</option></select></label><label>Efektler<select name="motion"><option value="soft">Yumuşak geçiş</option><option value="full">Etkileşimli</option><option value="off">Kapalı</option></select></label></div><details><summary>Yerleşim, yazı ve yüzey</summary><div class="grid64"><label>Geniş ekranda<select name="columns"><option value="one">Tek sütun</option><option value="two">İki sütun</option></select></label><label>Boşluklar<select name="density"><option value="normal">Dengeli</option><option value="tight">Sıkı</option><option value="airy">Ferah</option></select></label><label>Köşeler<select name="edge"><option value="normal">Oval</option><option value="round">Yuvarlak</option><option value="square">Hafif yuvarlak</option></select></label><label>Gölge<select name="depth"><option value="soft">Hafif</option><option value="lift">Kabartmalı</option><option value="flat">Yok</option></select></label><label>Başlık yazısı<select name="face"><option value="serif">Kitap</option><option value="sans">Modern</option><option value="system">Sistem</option></select></label><label>Arka plan<select name="ground"><option value="wash">Geçişli</option><option value="dots">Noktalı</option><option value="plain">Düz</option></select></label></div></details><p role="status"></p><button type="button" id="classic64">v63 görünümüne dön</button></section>
+  <section id="studio64" class="settings-section"><h3>Tasarım stüdyosu</h3><p>Tercihler bu cihazda saklanır.</p><div id="looks65">
+<h3>Hazır görünümler</h3>
+<div id="set65"><button type="button" aria-pressed="false" style="--ink65:#09756e" data-mode="0">Odak</button><button type="button" aria-pressed="false" style="--ink65:#33547c" data-mode="1">Profesyonel</button><button type="button" aria-pressed="false" style="--ink65:#a54230" data-mode="2">Yaratıcı</button><button type="button" aria-pressed="false" style="--ink65:#925622" data-mode="3">Defter</button><button type="button" aria-pressed="false" style="--ink65:#514384" data-mode="4">Gece</button><button type="button" aria-pressed="false" style="--ink65:#126575" data-mode="5">Panel</button></div>
+<p role="status" id="hint65"></p>
+<article id="sample65"><small>Canlı önizleme</small><p class="card-dutch44 focus-phrase" lang="nl">Zullen we een afspraak maken?</p><button type="button" aria-expanded="false" aria-controls="answer65" id="reveal65">Anlamı göster</button><p id="answer65" hidden>Randevu ayarlayalım mı?</p></article>
+<button type="button" id="undo65" hidden>İlk seçimden önceki görünüme dön</button>
+</div><div class="grid64"><label>Renk<select name="palette"><option value="lagoon">Laguna</option><option value="plum">Mor</option><option value="terra">Kiremit</option></select></label><label>Simgeler<select name="icons"><option value="volume">3B</option><option value="color">Renkli</option><option value="line">Çizgisel</option></select></label><label>Kart biçimi<select name="format"><option value="focus">Odak</option><option value="note">Defter</option><option value="compact">Kompakt</option></select></label><label>Efektler<select name="motion"><option value="soft">Yumuşak geçiş</option><option value="full">Etkileşimli</option><option value="off">Kapalı</option></select></label></div><details><summary>Yerleşim, yazı ve yüzey</summary><div class="grid64"><label>Geniş ekranda<select name="columns"><option value="one">Tek sütun</option><option value="two">İki sütun</option></select></label><label>Boşluklar<select name="density"><option value="normal">Dengeli</option><option value="tight">Sıkı</option><option value="airy">Ferah</option></select></label><label>Köşeler<select name="edge"><option value="normal">Oval</option><option value="round">Yuvarlak</option><option value="square">Hafif yuvarlak</option></select></label><label>Gölge<select name="depth"><option value="soft">Hafif</option><option value="lift">Kabartmalı</option><option value="flat">Yok</option></select></label><label>Başlık yazısı<select name="face"><option value="serif">Kitap</option><option value="sans">Modern</option><option value="system">Sistem</option></select></label><label>Arka plan<select name="ground"><option value="wash">Geçişli</option><option value="dots">Noktalı</option><option value="plain">Düz</option></select></label></div></details><p role="status"></p><button type="button" id="classic64">v63 görünümüne dön</button></section>
   <div class="settings-section">
-    <div class="settings-section-title">Görünüm · v64</div>
+    <div class="settings-section-title">Görünüm · v65</div>
     <div class="settings-row">
       <div>
         <div class="settings-row-label">Tema</div>
@@ -3217,17 +3223,17 @@ function renderListenSetup(el) {
     <div class="listen-setup">
       <div class="listen-setup-label">Kapsam</div>
       <div class="listen-scope-grid">
-        <div class="listen-scope-card ${listenScope==='today'?'active':''}" onclick="setListenScope('today')">
-          <div class="lsc-title">Bugün</div>
-          <div class="lsc-sub">+ gecikmiş tekrarlar</div>
-        </div>
-        <div class="listen-scope-card ${listenScope==='all'?'active':''}" onclick="setListenScope('all')">
-          <div class="lsc-title">Tümü</div>
-        </div>
-        <div class="listen-scope-card ${listenScope==='lesson'?'active':''}" onclick="setListenScope('lesson')">
-          <div class="lsc-title">Ders Seç</div>
-          ${listenLessonDate ? `<div class="lsc-sub">${esc28(listenLessonDate)}</div>` : ''}
-        </div>
+        <button type="button" aria-pressed="${listenScope==='today'}" class="listen-scope-card ${listenScope==='today'?'active':''}" onclick="setListenScope('today')">
+          <span class="lsc-title">Bugün</span>
+          <span class="lsc-sub">+ gecikmiş tekrarlar</span>
+        </button>
+        <button type="button" aria-pressed="${listenScope==='all'}" class="listen-scope-card ${listenScope==='all'?'active':''}" onclick="setListenScope('all')">
+          <span class="lsc-title">Tümü</span>
+        </button>
+        <button type="button" aria-pressed="${listenScope==='lesson'}" class="listen-scope-card ${listenScope==='lesson'?'active':''}" onclick="setListenScope('lesson')">
+          <span class="lsc-title">Ders Seç</span>
+          ${listenLessonDate ? `<span class="lsc-sub">${esc28(listenLessonDate)}</span>` : ''}
+        </button>
       </div>
       ${listenScope==='lesson' ? `<div class="listen-lesson-chips">${sentenceDates.map(d => `<button class="listen-opt-btn ${d===listenLessonDate?'active':''}" data-date="${esc28(d)}" onclick="selectListenLesson(this.dataset.date)">${esc28(d)}</button>`).join('')}</div>` : ''}
 
@@ -3307,15 +3313,15 @@ function renderListenPlayback(el, progressText) {
     <div class="listen-playlist-label">${ic('message')}Sıradaki cümleler (${listenQueue.length})</div>
     <div class="listen-playlist" id="listen-playlist" data-sig="${sig}">
       ${listenQueue.map((c, idx) => `
-        <div class="listen-playlist-item" onclick="listenJumpTo(${idx})" id="lp-item-${idx}">
+        <button type="button" class="listen-playlist-item" onclick="listenJumpTo(${idx})" id="lp-item-${idx}">
           <span class="lp-num">${idx+1}</span>
-          <div class="lp-text">
-            <div class="lp-nl" lang="nl">${esc28(c.dutch)}</div>
-            <div class="lp-tr">${esc28(c.turkish)}</div>
-          </div>
+          <span class="lp-text">
+            <span class="lp-nl" lang="nl">${esc28(c.dutch)}</span>
+            <span class="lp-tr">${esc28(c.turkish)}</span>
+          </span>
           <span class="lp-sr" id="lp-sr-${idx}"></span>
           <span class="lp-playing" id="lp-play-${idx}"></span>
-        </div>
+        </button>
       `).join('')}
     </div>
     <button class="listen-markall" id="listen-markall" onclick="listenMarkAllCounted()"></button>
@@ -6358,7 +6364,7 @@ const oldRenderListenSetup41=renderListenSetup;
 renderListenSetup=function(el){
   oldRenderListenSetup41(el);
   const grid=el.querySelector('.listen-scope-grid');if(!grid)return;
-  grid.insertAdjacentHTML('beforeend',`<div class="listen-scope-card ${listenScope==='selection'?'active':''}" onclick="setListenScope('selection')"><div class="lsc-title">Kendi listem</div><div class="lsc-sub">Birden fazla ders / tema</div></div>`);
+  grid.insertAdjacentHTML('beforeend',`<button type="button" aria-pressed="${listenScope==='selection'}" class="listen-scope-card ${listenScope==='selection'?'active':''}" onclick="setListenScope('selection')"><span class="lsc-title">Kendi listem</span><span class="lsc-sub">Birden fazla ders / tema</span></button>`);
   if(listenScope!=='selection'){
     const saved=listen41Saved();
     if(saved.length)grid.insertAdjacentHTML('afterend',`<div class="listen-choose41"><b>Kayıtlı listeler</b>${saved.map(([id,e])=>`<button type="button" class="listen-saved41" onclick="listen41Load('${id}')">${esc28(e.name)}</button>`).join('')}</div>`);
@@ -8690,7 +8696,7 @@ document.addEventListener('keydown',e=>{
  if(classic)delete root.dataset[el.name];else root.dataset[el.name]=el.value;
  }
  btn.textContent=classic?'v64 tercihlerime dön':'v63 görünümüne dön';
- const msg=studio.querySelector('[role=status]');
+ const msg=studio.querySelector('p[role=status]:not(#hint65)');
  msg.textContent=classic?'Klasik görünüm açık. Bir seçim yaparak stüdyoya dönebilirsin.':({focus:'Önce Hollandaca ifadeye odaklan.',note:'Açıklamayı çizgili defter düzeninde oku.',compact:'Listede daha fazla kartı bir arada gör.'})[next.format];
  if(save)try{localStorage.setItem(key,JSON.stringify(next))}catch{msg.textContent+=' Tercihler yalnızca bu oturumda geçerli.'}
  }
@@ -8698,6 +8704,112 @@ document.addEventListener('keydown',e=>{
  btn.addEventListener('click',()=>{classic=!classic;apply(true)});
  apply(false);
 })();</script>
+<style>
+#looks65{margin:14px 0 20px;color:var(--text);font-family:inherit}
+#looks65 h3{margin:0 0 12px;font-size:1.12rem}
+#set65{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:8px}
+#looks65 button{min-height:44px;font:inherit;font-weight:650;cursor:pointer;background:var(--bg);color:var(--text);padding:10px 8px;border:1px solid var(--border);border-radius:12px;width:100%;overflow-wrap:anywhere}
+#set65 button:before{content:"";display:inline-block;width:12px;height:12px;background:var(--ink65);border:1px solid #ffffff99;border-radius:50%;margin-right:6px}
+#set65 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);background:var(--bg)}
+#set65 button[aria-pressed=true]:before{border-radius:0;transform:rotate(45deg)}
+#looks65 [hidden]{display:none!important}
+#sample65{margin:12px 0;padding:var(--pad64,var(--pad,18px));border:1px solid var(--border);border-radius:var(--corner64,var(--curve,16px));background:var(--bg2,var(--card));overflow-wrap:anywhere}
+#sample65 small{color:var(--accent);font-weight:bold;letter-spacing:.04em}
+#sample65 .focus-phrase{margin:15px 0;font:700 1.3rem/1.35 var(--face64,system-ui);color:var(--text)}
+#sample65 #reveal65{background:var(--cta,#17615e);color:white}
+#hint65,#answer65{font-size:.96rem;line-height:1.5;margin:10px 0;color:var(--text)}
+:is([data-depth=lift],[data-ui-card="2"]) #sample65{box-shadow:0 4px var(--border),0 8px 18px #09173514}
+:is([data-depth=soft],[data-ui-card="0"]) #sample65{box-shadow:0 6px 18px #0f172a10}
+:is([data-format=focus],[data-ui-home="2"]) #sample65 .focus-phrase{text-align:center;font-size:1.55rem}
+:is([data-format=compact],[data-ui-space="1"]) #sample65 .focus-phrase{margin:7px 0;font-size:1.05rem}
+[data-format=note] #sample65,[data-ui-color="3"][data-ui-space="2"] :is(#sample65,.focus-paper){background-image:repeating-linear-gradient(transparent 0 30px,color-mix(in srgb,var(--border) 50%,transparent) 30px 31px);border-left:4px solid var(--accent)}
+[data-ui-color="3"][data-ui-space="2"] :is(#sample65,.focus-paper) .focus-phrase{font-family:Georgia,serif}
+html body :is(button,select,summary,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px;scroll-margin-block:85px 112px}
+[role=dialog],.modal-content,.setting-card details{overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){html body *,html body *:before,html body *:after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+button.listen-scope-card,button.listen-playlist-item{font:inherit;color:var(--text);min-height:48px;width:100%;min-width:0;overflow-wrap:anywhere}
+button.listen-playlist-item{text-align:left}
+.listen-scope-card span,.listen-playlist-item .lp-text span{display:block}
+@media(min-width:760px){[data-palette] .routes63{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-palette] .routes63 button:first-child,[data-palette] .routes63 button:last-child{grid-column:span 2}
+[data-palette] .routes63 button:first-child{background:var(--bg3);border-color:var(--border2)}}
+[data-columns=two] .routes63 button small{line-height:1.45}
+[data-palette] #sample65 .focus-phrase{font-family:var(--face64)}
+</style>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),root=document.documentElement;
+const choices=[...el('set65').querySelectorAll('button')],undo=el('undo65'),hint=el('hint65');
+const descriptions=['Büyük yazı ve sakin bir çalışma alanı.','Çizgisel simgeler ve sade yüzeyler.','Renkli vurgular ve kabartmalı kartlar.','Okuma için ferah, çizgili kartlar.','Koyu tema ve azaltılmış hareket.','Daha fazla bilgiyi yan yana gör.'];
+const theme=()=>root.dataset.theme==='light'?'light':'dark';
+const key='kv-before65',keys=['palette','icons','format','motion','columns','density','edge','depth','face','ground'];
+const profiles=['lagoon line focus off one airy normal flat sans plain','lagoon line compact soft one normal square soft system plain','plum volume focus full one normal round lift sans wash','terra color note soft one airy square flat serif dots','plum line focus off one normal normal flat system plain','lagoon color compact soft two tight normal soft sans wash'].map(s=>s.split(' '));
+const fields=[...el('studio64').querySelectorAll('select')];
+const current=()=>Object.fromEntries(fields.map(f=>[f.name,f.value])),enabled=()=>!!root.dataset.palette;
+function update(data,disabled){
+ for(const f of fields)if([...f.options].some(o=>o.value===data[f.name]))f.value=data[f.name];
+ fields[0].dispatchEvent(new Event('change',{bubbles:true}));
+ if(disabled)el('classic64').click();
+}
+let backup=null;
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.data&&['dark','light'].includes(saved.theme))backup=saved}catch{}
+function sync(){
+ const values=current(),active=profiles.findIndex((p,i)=>enabled()&&(i!==4||theme()==='dark')&&keys.every((k,j)=>values[k]===p[j]));
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+ hint.textContent=descriptions[active]||'Bir görünüm seç veya aşağıdaki ayarları kendin düzenle.';
+ undo.hidden=!backup;
+}
+choices.forEach((b,i)=>b.addEventListener('click',()=>{
+ if(!backup){
+ backup={data:current(),theme:theme(),disabled:!enabled()};
+ try{localStorage.setItem(key,JSON.stringify(backup))}catch{}
+ }
+ if(i===4)setTheme('dark');
+ else if(choices[4].getAttribute('aria-pressed')==='true')setTheme(backup.theme);
+ update(Object.fromEntries(keys.map((k,j)=>[k,profiles[i][j]])),false);
+ sync();
+}));
+undo.addEventListener('click',()=>{
+ if(!backup)return;
+ setTheme(backup.theme);update(backup.data,backup.disabled);
+ backup=null;try{localStorage.removeItem(key)}catch{}
+ sync();choices[0].focus();
+});
+el('reveal65').addEventListener('click',function(){
+ const answer=el('answer65');answer.hidden=!answer.hidden;
+ this.setAttribute('aria-expanded',String(!answer.hidden));
+ this.textContent=answer.hidden?'Anlamı göster':'Anlamı gizle';
+});
+new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme','data-ui-home','data-palette','data-look']});
+el('looks65').parentElement.addEventListener('change',sync);
+sync();
+})();
+(()=>{
+ const allowed=['tekrar','cards','practice','sesli','progress','settings','trash'], get=()=>currentScreen, key='studyPage65';
+ const previous=showScreen;
+ let moving=false;
+ function remember(replace){
+  const page=get();
+  if(!allowed.includes(page))return;
+  try{
+   const state={...history.state,[key]:page};
+   if(replace)history.replaceState(state,'');
+   else if(history.state?.[key]!==page)history.pushState(state,'');
+  }catch{}
+ }
+ remember(true);
+ showScreen=function(...args){
+  const before=get(),result=previous.apply(this,args);
+  if(!moving&&before!==get())remember(false);
+  return result;
+ };
+ window.addEventListener('popstate',e=>{
+  const page=e.state?.[key];if(!allowed.includes(page)||page===get())return;
+  moving=true;
+  try{showScreen(page);window.scrollTo(0,0);}finally{moving=false}
+ });
+})();
+</script>
 <script>initSecure41();</script>
 </body>
 </html>
