@@ -2,6 +2,15 @@
 
 [Kurulum](README.md) · [Değişiklik geçmişi](CHANGELOG.md) · [Tasarım kuralları](DESIGN.md) · [Tüm commitler](https://github.com/NLYasin/kantoor-woordenschat/commits/main/)
 
+## v64 · Tasarım stüdyosu
+
+- Bugün için geçişli hedef paneli ve üç simge stili. Kartlar için Odak, Defter ve Kompakt. Geniş ekranda isteğe bağlı iki sütun.
+- Ayarlar → Tasarım stüdyosu üzerinden renk, hareket, yazı, köşe, gölge, boşluk ve zemin seçilir. Varsayılan Laguna, 3B, Odak ve yumuşak geçiştir.
+- [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets) deposundan dokuz 3B PNG ve MIT lisansı studio-v64.css içinde. Diğer simgeler mevcut SVG setindendir. Yeni JavaScript bağımlılığı yok.
+- v63 görünümüne dön düğmesi yalnız stil seçimlerini devreden çıkarır. v64 tercihleri kv_appearance64 içinde cihazda tutulur. Kart verisi ve tekrar algoritması değişmedi.
+
+**Geri alma** · Önceki [v63 kaynakları](https://github.com/NLYasin/kantoor-woordenschat/tree/661dd945d105b2fc87183989b83a1986f4ff1488). Kod geri alınacaksa v64 değişikliklerini geri çevirip servis çalışanına yeni bir önbellek numarası ver. Kullanıcı verisini silme.
+
 ## v63 · Günlük öğrenme ve gezinme
 
 **İhtiyaç.** Kullanıcı hangi sayfaya geçeceğini kestiremiyordu. Bugün’de iş diyaloğu baskındı. Kart tekrarı aşağıda, aktif kullanım ve gün kayıtları ek menülerde kalıyordu. Ayarlar’dan dönüş her zaman Kartlar’a gidiyordu.
@@ -12,7 +21,7 @@
 - Kartın cevabını açmadan önce hatırlamayı dene. Tur sonunda bilmediklerini yeniden deneme, İş pratiğine geçme veya Bugün’e dönme seçenekleri var. “Diğer turlar ve tekrar takvimi” eski kapsamlı seçenekleri korur.
 - İş pratiği sekmesi mevcut Werktaal durumlarını taşır. Anlama turundan sonra aynı durumda yanıt vermek birincil eylemdir. Sesli tekrar söyleyiş sayacını, aktif kullanım kendi planını kullanır. Bunlar Hatırla puanını değiştirmez.
 - Telefonlarda tek, geniş ekranlarda çift sütunlu kısayollar. Büyük başlık ve birincil düğme, uzun metinlerde satır kaydırma, kısa ekranlarda kaydırılabilir oturum, mobil kart düzenleyicide alt panel. Bugünkü kayıtlar ve Sonra bak açıldığında arka plan etkileşimi kapatılır, kapatınca odak geri verilir.
-- Yeni kodun ana noktaları `index.html` içindeki `queue63`, `daily63`, `begin63`, `bindDialog63`, `route-design63` ve `werktaal-v57.js` sonuç ekranıdır. Önbellek `woordenschat-v63`. Supabase tabloları, kart içeriği, hatırlatıcı önbelleği ve aralıklı tekrar algoritması değişmedi.
+- Yeni kodun ana noktaları `index.html` içindeki `queue63`, `daily63`, `begin63`, `bindDialog63`, `route-design63` ve `werktaal-v57.js` sonuç ekranıdır. Önbellek `woordenschat-v64`. Supabase tabloları, kart içeriği, hatırlatıcı önbelleği ve aralıklı tekrar algoritması değişmedi.
 
 ### Kullanılan GitHub kaynakları
 

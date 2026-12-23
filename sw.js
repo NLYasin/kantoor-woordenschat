@@ -4,10 +4,11 @@
 // güncellemeleri PWA'da her zaman en güncel haliyle gelir, eski cache
 // asılı kalmaz.
 
-const CACHE_NAME = 'woordenschat-v63'; // her güncellemede bu numarayı artır
+const CACHE_NAME = 'woordenschat-v64'; // her güncellemede bu numarayı artır
 const REMINDER_CACHE = 'kv-reminder'; // hatırlatma ayarları — silinmez
 const ASSETS = [
   './index.html',
+  './studio-v64.css',
   './manifest.json',
   './werktaal-v57.css',
   './werktaal-inhoud-v56.js',

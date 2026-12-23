@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kantoor Woordenschat · v63</title>
+<title>Kantoor Woordenschat · v64</title>
 
 <!-- App-achtig gedrag: voeg toe aan beginscherm (iOS & Android) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1846,8 +1846,9 @@ SOFTWARE.
     <span class="tc"></span>
   </div>
 
+  <section id="studio64" class="settings-section"><h3>Tasarım stüdyosu</h3><p>Tercihler bu cihazda saklanır.</p><div class="grid64"><label>Renk<select name="palette"><option value="lagoon">Laguna</option><option value="plum">Mor</option><option value="terra">Kiremit</option></select></label><label>Simgeler<select name="icons"><option value="volume">3B</option><option value="color">Renkli</option><option value="line">Çizgisel</option></select></label><label>Kart biçimi<select name="format"><option value="focus">Odak</option><option value="note">Defter</option><option value="compact">Kompakt</option></select></label><label>Efektler<select name="motion"><option value="soft">Yumuşak geçiş</option><option value="full">Etkileşimli</option><option value="off">Kapalı</option></select></label></div><details><summary>Yerleşim, yazı ve yüzey</summary><div class="grid64"><label>Geniş ekranda<select name="columns"><option value="one">Tek sütun</option><option value="two">İki sütun</option></select></label><label>Boşluklar<select name="density"><option value="normal">Dengeli</option><option value="tight">Sıkı</option><option value="airy">Ferah</option></select></label><label>Köşeler<select name="edge"><option value="normal">Oval</option><option value="round">Yuvarlak</option><option value="square">Hafif yuvarlak</option></select></label><label>Gölge<select name="depth"><option value="soft">Hafif</option><option value="lift">Kabartmalı</option><option value="flat">Yok</option></select></label><label>Başlık yazısı<select name="face"><option value="serif">Kitap</option><option value="sans">Modern</option><option value="system">Sistem</option></select></label><label>Arka plan<select name="ground"><option value="wash">Geçişli</option><option value="dots">Noktalı</option><option value="plain">Düz</option></select></label></div></details><p role="status"></p><button type="button" id="classic64">v63 görünümüne dön</button></section>
   <div class="settings-section">
-    <div class="settings-section-title">Görünüm · v63</div>
+    <div class="settings-section-title">Görünüm · v64</div>
     <div class="settings-row">
       <div>
         <div class="settings-row-label">Tema</div>
@@ -8675,6 +8676,28 @@ document.addEventListener('keydown',e=>{
 });
 
 </script>
+<link rel="stylesheet" href="studio-v64.css">
+<script>(()=>{
+ const studio=document.getElementById('studio64'), btn=document.getElementById('classic64'),key='kv_appearance64',items=[...studio.querySelectorAll('select')];
+ let state={};
+ try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ let classic=state.classic===true;
+ for(const el of items)if([...el.options].some(o=>o.value===state[el.name]))el.value=state[el.name];
+ function apply(save){
+ const next={classic},root=document.documentElement;
+ for(const el of items){
+ next[el.name]=el.value;
+ if(classic)delete root.dataset[el.name];else root.dataset[el.name]=el.value;
+ }
+ btn.textContent=classic?'v64 tercihlerime dön':'v63 görünümüne dön';
+ const msg=studio.querySelector('[role=status]');
+ msg.textContent=classic?'Klasik görünüm açık. Bir seçim yaparak stüdyoya dönebilirsin.':({focus:'Önce Hollandaca ifadeye odaklan.',note:'Açıklamayı çizgili defter düzeninde oku.',compact:'Listede daha fazla kartı bir arada gör.'})[next.format];
+ if(save)try{localStorage.setItem(key,JSON.stringify(next))}catch{msg.textContent+=' Tercihler yalnızca bu oturumda geçerli.'}
+ }
+ studio.addEventListener('change',()=>{classic=false;apply(true)});
+ btn.addEventListener('click',()=>{classic=!classic;apply(true)});
+ apply(false);
+})();</script>
 <script>initSecure41();</script>
 </body>
 </html>
