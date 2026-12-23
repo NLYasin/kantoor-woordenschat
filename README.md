@@ -2,6 +2,10 @@
 
 Sosyal danışmanlık ofisinde kullanılan Hollandaca kelime ve kalıpları kartlarla çalışmak için bir PWA. Hatırla bölümünde kullanıcı cevabı kendisi üretir, sesli tekrarda söyleyiş çalışır. Werktaal bölümünde işyeri konuşmalarını dinler ve yanıt verme alıştırması yapar.
 
+## v63 · Gezinme
+
+**Bugün** ekranı en fazla beş kartlık bir tur veya iş pratiği önerir. Tam liste ve zamanlayıcı için “Diğer turlar ve tekrar takvimi”ni aç. **Kartlar** arama ve düzenleme, **İş pratiği** bir durumu dinleme ve yanıtlama, **Sesli** telaffuz, **İlerleme** ölçümler içindir. [Sürüm hafızası ve kaynaklar](MEMORY.md).
+
 ## Uygulamayı çalıştırma ve yayımlama
 
 Derleme adımı yoktur. Depo kökünü statik dosya olarak sun. Yerel deneme için Python kuruluysa kökte `python -m http.server 8000` çalıştır ve `http://localhost:8000/` adresini aç. Yayında HTTPS kullan. Aşağıdaki dosyaları dizin yapısını koruyarak birlikte yayımla.
@@ -14,7 +18,7 @@ Derleme adımı yoktur. Depo kökünü statik dosya olarak sun. Yerel deneme iç
 | [werktaal-v57.js](werktaal-v57.js) ve [werktaal-kantoor-v57.js](werktaal-kantoor-v57.js) | Alıştırma akışı ve ana uygulamayla bağlantısı |
 | [manifest.json](manifest.json), [sw.js](sw.js) ve kökteki ikonlar | Ana ekrana kurulum ve çevrimdışı açılış |
 
-Werktaal dosyalarının yükleme sırasını `index.html` belirler. Bu beş CSS/JS dosyası `sw.js` içindeki `ASSETS` listesinde de bulunur. Dosya değiştirirken iki listeyi birlikte kontrol et. Uygulama önbelleğinin anahtarı `woordenschat-v60`, hatırlatma ayarlarının önbelleği `kv-reminder` olarak tanımlıdır.
+Werktaal dosyalarının yükleme sırasını `index.html` belirler. Bu beş CSS/JS dosyası `sw.js` içindeki `ASSETS` listesinde de bulunur. Dosya değiştirirken iki listeyi birlikte kontrol et. Uygulama önbelleğinin anahtarı `woordenschat-v63`, hatırlatma ayarlarının önbelleği `kv-reminder` olarak tanımlıdır.
 
 ## Kayıtlar ve güncelleme kontrolü
 
