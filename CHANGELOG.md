@@ -1,5 +1,13 @@
 # Kantoor Woordenschat değişiklik geçmişi
 
+## v65 · Hazır görünümler ve canlı önizleme
+
+Ayarlar → Tasarım stüdyosu. Geniş ekranlarda İş pratiği geniş bir kutu kullanır. Panel iki sütunlu kart listesini seçer. Sesli çalışma seçenekleri ve oynatma listesi klavyeyle kullanılabilen düğmelerdir.
+
+- Odak, Profesyonel, Yaratıcı, Defter, Gece ve Panel. Örnek kartın anlamı çalışma kaydı oluşturmadan açılır. Gece koyu temayı açar.
+- Ana sekmeler tarayıcının geri ve ileri düğmelerine bağlandı. Hareket azaltma ve görünür klavye odağı desteklenir.
+- İlk profil seçiminden önceki ayarlar cihazda kv-before65 anahtarına kaydedilir. İlk seçimden önceki görünüme dön düğmesi bu kaydı kullanır. Tam sürüm geri dönüşü için ilgili birleştirme commitini geri alıp önbellek numarasını yenile. Öğrenme verisini temizleme.
+
 ## v64 · Tasarım stüdyosu
 
 - Bugün için geçişli hedef paneli ve üç simge stili. Kartlar için Odak, Defter ve Kompakt. Geniş ekranda isteğe bağlı iki sütun.
