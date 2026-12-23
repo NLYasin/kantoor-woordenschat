@@ -1,5 +1,17 @@
 # Kantoor Woordenschat — Tasarım Kuralları
 
+## v65 · Hazır görünümler ve canlı önizleme
+
+Ayarlar → Tasarım stüdyosu. Geniş ekranlarda İş pratiği geniş bir kutu kullanır. Panel iki sütunlu kart listesini seçer. Sesli çalışma seçenekleri ve oynatma listesi klavyeyle kullanılabilen düğmelerdir.
+
+- Odak, Profesyonel, Yaratıcı, Defter, Gece ve Panel. Örnek kartın anlamı çalışma kaydı oluşturmadan açılır. Gece koyu temayı açar.
+- Ana sekmeler tarayıcının geri ve ileri düğmelerine bağlandı. Hareket azaltma ve görünür klavye odağı desteklenir.
+- İlk profil seçiminden önceki ayarlar cihazda kv-before65 anahtarına kaydedilir. İlk seçimden önceki görünüme dön düğmesi bu kaydı kullanır. Tam sürüm geri dönüşü için ilgili birleştirme commitini geri alıp önbellek numarasını yenile. Öğrenme verisini temizleme.
+
+[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) ile sade ekran, görsel öncelik, boşluk ve katmanlı kart örneklerini değerlendirdik. [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) ve [denetim kuralları](https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md) klavye odağı, hareket ve gezinme için referanstır. Uygulama bu depolardan uzaktan kod çalıştırmaz.
+
+Her sürümde depo kökünde `node check-design.cjs` çalıştır. Bu test sözdizimini, geçiş kurallarını, profil seçimini, gece modunu, örnek kartı, tercihleri geri yüklemeyi ve tarayıcı geçmişini taklit edilmiş DOM ile denetler. Ayrıca dar ve geniş ekranda uzun bir Hollandaca ifadeyi, klavyeyle gezinmeyi ve koyu temayı tarayıcıda gözden geçir.
+
 ## Güncel davranışlar
 
 - Hatırla akışında kullanıcı cevabı açtığında, kartın kayıtlı Türkçe anlamı Hollandaca ifadeyle birlikte gösterilir.
