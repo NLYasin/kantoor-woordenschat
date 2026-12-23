@@ -21,7 +21,7 @@ const Werktaal = (() => {
   const removed61=new Set(read('localStorage',prefix+'removed61',[]));
   const available61=()=>werkSituaties.filter(s=>!removed61.has(s.id));
   function removeScene(id){
-    if(!byId.has(id)||!confirm('“'+byId.get(id).title+'” bu cihazdaki iş durumlarından silinsin mi? Geçmişin korunur. Durumu ana ekrandan geri alabilirsin.'))return;
+    if(!byId.has(id)||!confirm('“'+byId.get(id).title+'” bu cihazdaki iş durumlarından silinsin mi? Geçmişin korunur. Durumu İş pratiği bölümünden geri alabilirsin.'))return;
     stopAudio();removed61.add(id);write('localStorage',prefix+'removed61',[...removed61]);
     if(session?.scene===id){session=null;saveSession();ownAnswer='';}
     selection=null;saveFocus();adapter.showHome();renderHome();
@@ -120,7 +120,7 @@ const Werktaal = (() => {
   }
   function leave() {
     stopAudio(); adapter.showHome(); renderHome();
-    document.querySelector('.work-start')?.focus({preventScroll:true});
+    document.querySelector('#screen-tekrar.active #begin63')?.focus({preventScroll:true});
   }
   function changePhase(to) {
     if (!session) return;
@@ -235,8 +235,8 @@ const Werktaal = (() => {
       independent:'Değişen cümleyi kendin söylediğini kaydettin.','with-help':'Değişen cümleyi yardımla söylediğini kaydettin.'};
     const line=listening?scene.heard:scene.variants[session.variant];
     return '<span class="work-done-icon">'+ic('check')+'</span><h2 data-work-focus tabindex="-1">Bu çalışma tamam.</h2><p class="work-context-done">'+escape(labels[session.result]||'')+'</p><p class="work-model" lang="nl">'+escape(line.nl)+'</p><div class="work-controls">'+listenButton(listening?'heard':'variant')+translated(line.tr)+'</div>'+audioStatus()+
-      button('Bugüne dön','Werktaal.leave()')+
-      button(listening?'Aynı durumda cevap ver':'Aynı durumu dinle','Werktaal.switchMode()','work-secondary')+
+      (listening ? button('Şimdi kendin cevap ver','Werktaal.switchMode()')+button('Bugüne dön','Werktaal.leave()','work-secondary') :
+        button('Bugüne dön','Werktaal.leave()')+button('Aynı durumu dinle','Werktaal.switchMode()','work-secondary'))+
       (listening && session.result==='review'?button('Cümleyi tekrar çalış','Werktaal.start(true)','work-textbtn'):'')+
       (listening?'':button('Diğer değişikliği dene','Werktaal.otherVariant()','work-textbtn'));
   }
