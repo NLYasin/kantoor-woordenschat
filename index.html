@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kantoor Woordenschat</title>
+<title>Kantoor Woordenschat · v63</title>
 
 <!-- App-achtig gedrag: voeg toe aan beginscherm (iOS & Android) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1708,7 +1708,44 @@ body { zoom:1 !important; }
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17h4.6"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></symbol>
   <symbol id="i-microphone" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
-  <symbol id="i-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></symbol>
+  <!-- Tabler Icons, https://github.com/tabler/tabler-icons
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<symbol id="i-route63" viewBox="0 0 24 24">
+  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4" />
+  <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" />
+</symbol>
+<symbol id="i-messages63" viewBox="0 0 24 24">
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</symbol>
+<symbol id="i-cards63" viewBox="0 0 24 24">
+  <path d="M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001" />
+  <path d="M15 4h1a1 1 0 0 1 1 1v3.5" />
+  <path d="M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374" />
+</symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M6 6l6 -1l6 1"/><path d="M12 3v17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></symbol>
 </svg>
 
@@ -1718,8 +1755,8 @@ body { zoom:1 !important; }
 <div class="top-bar">
   <div class="tb-row">
     <div>
-      <h1>Kantoor Woordenschat</h1>
-      <p>Sociaal raadsman — Hollandaca öğrenme kartları</p>
+      <h1>Kartlar</h1>
+      <p>Kelime ve kalıpları ara, ekle veya düzenle.</p>
     </div>
     <button class="tb-gear" onclick="showScreen('settings')" aria-label="Ayarlar" title="Ayarlar"><svg class="ic"><use href="#i-settings"/></svg></button>
   </div>
@@ -1734,7 +1771,7 @@ body { zoom:1 !important; }
 
 <div class="stats-row">
   <button class="stat stat-primary" onclick="startStudy()">
-    <div class="stat-cta-top"><svg class="ic"><use href="#i-play"/></svg>Hatırlamaya başla</div>
+    <div class="stat-cta-top"><svg class="ic"><use href="#i-play"/></svg>Hatırla turu</div>
     <div class="stat-lbl"><span id="s-due">0</span> tekrar · <span id="s-new">0</span> yeni</div>
   </button>
   <div class="stat">
@@ -1768,10 +1805,24 @@ body { zoom:1 !important; }
       <button type="button" class="tb-gear" onclick="showScreen('settings')" aria-label="Ayarlar" title="Ayarlar"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button>
     </header>
     <div class="work-heading"><h1>Bugün</h1><time id="work-date"></time></div>
-    <div id="work-home"></div>
-    <button type="button" id="due-review57" class="work-due57" onclick="startDueReview57()" hidden><strong id="due-count57">0</strong><span>kartın tekrar zamanı geldi</span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <section class="path63" aria-labelledby="step63">
+      <div class="meta63"><span>Günlük hedef</span><strong id="score63"></strong></div>
+      <progress id="goal63" max="1" value="0" aria-label="Günlük etkinlik hedefi"></progress>
+      <h2 id="step63">Kısa bir turla başla</h2>
+      <p id="prompt63">Kartlar hazırlanıyor…</p>
+      <button class="begin63" id="begin63" type="button" onclick="begin63()" disabled>Hazırlanıyor…</button>
+    </section>
+    <div class="row63"><h2>Çalışma yolu</h2><button class="link63" onclick="openToday35()">Bugünkü kayıtlar</button></div>
+    <div class="routes63">
+      <button onclick="showScreen('practice')"><svg class="ic"><use href="#i-messages63"/></svg><span><b>İş pratiği</b><small id="scene63">Bir diyaloğu dinle ve yanıt ver.</small></span></button>
+      <button onclick="showProductionList55()"><svg class="ic"><use href="#i-target"/></svg><span><b>Aktif kullanım</b><small id="chosen63">Seçtiğin ifadeleri kendin kur.</small></span></button>
+      <button onclick="showScreen('sesli')"><svg class="ic"><use href="#i-microphone"/></svg><span><b>Sesli tekrar</b><small>Telaffuz çalış. Kart tarihleri değişmez.</small></span></button>
+      <button onclick="openLater39()"><svg class="ic"><use href="#i-pin"/></svg><span><b>Sonra bak</b><small>Kaydettiğin kartlara dön.</small></span></button>
+    </div>
     <details id="work-extras" class="work-extras">
-      <summary>Tekrar takvimi ve diğer çalışmalar</summary>
+      <summary>Diğer turlar ve tekrar takvimi</summary>
+      <button type="button" id="due-review57" class="work-due57" onclick="startDueReview57()" hidden><strong id="due-count57">0</strong><span>kartın tekrar zamanı geldi</span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+
       <button type="button" id="chosen-review57" class="work-personal-link" onclick="showProductionList55()" hidden>Seçili ifadelerimi çalış</button>
       <span class="tc" id="tekrar-count"></span>
       <div id="study-start"></div>
@@ -1781,18 +1832,22 @@ body { zoom:1 !important; }
   </main>
 </div><!-- end screen-tekrar -->
 
+<div class="screen" id="screen-practice"><main class="work-shell">
+    <div class="work-heading"><h1>İş pratiği</h1><button class="link63" onclick="showScreen('tekrar')">Bugün’e dön</button></div>
+    <div id="work-home"></div>
+  </main></div>
 <div class="screen" id="screen-werk"><main id="work-session"></main></div>
 
 <!-- ── SCHERM 3: Ayarlar ── -->
 <div class="screen" id="screen-settings">
   <div class="tekrar-header">
-    <button class="tekrar-back" onclick="showScreen('cards')"><svg class="ic"><use href="#i-arrow-left"/></svg>Kartlar</button>
+    <button class="tekrar-back" onclick="back63()"><svg class="ic"><use href="#i-arrow-left"/></svg>Geri</button>
     <h2><svg class="ic"><use href="#i-settings"/></svg>Ayarlar</h2>
     <span class="tc"></span>
   </div>
 
   <div class="settings-section">
-    <div class="settings-section-title">Görünüm</div>
+    <div class="settings-section-title">Görünüm · v63</div>
     <div class="settings-row">
       <div>
         <div class="settings-row-label">Tema</div>
@@ -1993,7 +2048,7 @@ body { zoom:1 !important; }
 <!-- ── SCHERM 7: Dinleme Modu ── -->
 <div class="screen" id="screen-listen">
   <div class="tekrar-header">
-    <button class="tekrar-back" onclick="showScreen('sesli')"><svg class="ic"><use href="#i-arrow-left"/></svg>Tekrar</button>
+    <button class="tekrar-back" onclick="showScreen('sesli')"><svg class="ic"><use href="#i-arrow-left"/></svg>Sesli tekrar</button>
     <h2><svg class="ic"><use href="#i-headphones"/></svg>Dinleme Modu</h2>
     <span class="tc" id="listen-progress-text"></span>
   </div>
@@ -2007,27 +2062,28 @@ body { zoom:1 !important; }
 </div>
 
 <!-- ── Alt navigasyon ── -->
-<div class="bottom-nav">
-  <button class="nav-btn" id="nav-cards" onclick="showScreen('cards')">
-    <span class="nav-icon"><svg class="ic"><use href="#i-stack"/></svg></span>
-    <span>Kartlar</span>
-  </button>
-  <button class="nav-btn active" id="nav-tekrar" onclick="showScreen('tekrar')">
+<nav class="bottom-nav" aria-label="Ana menü">
+  <button class="nav-btn active" aria-current="page" id="nav-tekrar" onclick="showScreen('tekrar')">
     <span class="nav-icon-wrap">
-      <span class="nav-icon"><svg class="ic"><use href="#i-school"/></svg></span>
+      <span class="nav-icon"><svg class="ic"><use href="#i-route63"/></svg></span>
       <span class="nav-badge" id="nav-badge" style="display:none">0</span>
     </span>
     <span>Bugün</span>
   </button>
+  <button class="nav-btn" id="nav-cards" onclick="showScreen('cards')">
+    <span class="nav-icon"><svg class="ic"><use href="#i-cards63"/></svg></span>
+    <span>Kartlar</span>
+  </button>
+  <button type="button" class="nav-btn" id="nav-practice" onclick="showScreen('practice')"><span class="nav-icon"><svg class="ic"><use href="#i-messages63"/></svg></span><span>İş pratiği</span></button>
   <button class="nav-btn" id="nav-sesli" onclick="showScreen('sesli')">
     <span class="nav-icon"><svg class="ic"><use href="#i-microphone"/></svg></span>
-    <span>Sesli tekrar</span>
+    <span>Sesli</span>
   </button>
   <button class="nav-btn" id="nav-progress" onclick="showScreen('progress')">
     <span class="nav-icon"><svg class="ic"><use href="#i-chart"/></svg></span>
     <span>İlerleme</span>
   </button>
-</div>
+</nav>
 
 <dialog id="card-editor" class="v28-dialog" aria-labelledby="editor-title">
  <form id="editor-form" onsubmit="event.preventDefault(); saveEditor()">
@@ -2079,7 +2135,7 @@ body { zoom:1 !important; }
   <div class="st-wrap">
     <div class="st-top">
       <button class="st-close" onclick="closeStudy()" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
-      <div class="st-bar" aria-hidden="true"><div class="st-bar-fill" id="st-bar"></div></div>
+      <strong class="name63">Hatırla</strong><div class="st-bar" aria-hidden="true"><div class="st-bar-fill" id="st-bar"></div></div>
       <div class="st-count" id="st-count" aria-live="polite">1 / 1</div>
     </div>
     <div class="st-session" id="st-session">
@@ -2111,7 +2167,7 @@ body { zoom:1 !important; }
       </div>
     </div>
     <div class="st-finish" id="st-finish" style="display:none">
-      <div class="st-fin-title">Oturum bitti</div>
+      <div tabindex="-1" class="st-fin-title">Oturum bitti</div>
       <div class="st-fin-sub" id="st-fin-sub"></div>
       <div class="st-stats">
         <div class="st-stat"><div class="st-stat-num" id="st-fin-bildim">0</div><div class="st-stat-lbl">Kendim</div></div>
@@ -2121,7 +2177,8 @@ body { zoom:1 !important; }
       <div id="st-fin-list"></div>
       <div class="st-actions">
         <button class="st-btn" id="st-fin-retry" onclick="stRetryMissed()"><svg class="ic"><use href="#i-repeat"/></svg>Bilmediklerim</button>
-        <button class="st-btn primary" onclick="closeStudy()">Kapat</button>
+        <button class="st-btn primary" onclick="closeStudy();showScreen('practice')">İş pratiğine geç</button>
+        <button class="st-btn" onclick="closeStudy();showScreen('tekrar')">Bugün’e dön</button>
       </div>
     </div>
   </div>
@@ -6070,7 +6127,7 @@ renderTekrar = function() {
 
 // ── 6. Başlatma ──────────────────────────────────────────────────────────
 async function initV29() {
-  document.querySelectorAll('.stat-cta-top').forEach(el => { if (el.lastChild && el.lastChild.nodeType === 3) el.lastChild.textContent = 'Bugünün çalışması'; });
+  document.querySelectorAll('.stat-cta-top').forEach(el => { if (el.lastChild && el.lastChild.nodeType === 3) el.lastChild.textContent = 'Hatırla turu'; });
   syncDeletedFromTrash29();
   await initV28();
   CARDS = CARDS.filter(c => !DELETED[c.id]); cacheCards(); renderAll(); updateStats();
@@ -8206,7 +8263,7 @@ tekrarItem34=function(c){return itemBefore55(c).replace(/<div class="tk34-tr">[\
 let produceSession55=null;
 const root55=document.createElement('div');root55.className='screen';root55.id='screen-produce55';root55.innerHTML='<div class="tekrar-header"><button class="tekrar-back" onclick="showScreen(\'tekrar\')">'+ic('arrow-left')+'Bugün</button><h2>Aktif kullanım</h2></div><div id="produce55" class="produce55"></div>';document.querySelector('.bottom-nav').before(root55);
 const showBefore55=showScreen;
-showScreen=function(name){if(currentScreen==='werk' && name!=='werk')Werktaal.stopAudio();if(currentScreen==='produce55'&&name!=='produce55'){stopAllAudio();produceSession55=null;}showBefore55(name);if(name==='werk')document.getElementById('nav-tekrar')?.classList.add('active');if(name==='produce55'){document.getElementById('nav-tekrar')?.classList.add('active');renderProduction55();}};
+showScreen=function(name){if(currentScreen==='werk' && name!=='werk')Werktaal.stopAudio();if(currentScreen==='produce55'&&name!=='produce55'){stopAllAudio();produceSession55=null;}showBefore55(name);if(name==='werk')document.getElementById('nav-practice')?.classList.add('active');if(name==='produce55'){document.getElementById('nav-tekrar')?.classList.add('active');renderProduction55();}};
 function showProductionList55(){produceSession55=null;showScreen('produce55');}
 function startProduction55(ids){const toast=document.getElementById('v28-toast');if(toast)toast.hidden=true;const p=prodMap55(),q=Array.isArray(ids)?ids.map(id=>CARDS.find(c=>c.id===Number(id))).filter(c=>c&&goal55(c.id)==='active'&&ready28(c)&&dueProd55(c,p)):prodQueue55().slice(0,5);if(!q.length){showProductionList55();return;}produceSession55={queue:q.map(c=>c.id),i:0,answers:{},done:new Set()};showScreen('produce55');}
 function renderProduction55(){const el=document.getElementById('produce55');if(!el)return;const s=produceSession55,p=prodMap55();if(!s){const pool=activePool55().sort(compareCards42),due=prodQueue55();el.innerHTML=`<section class="prod-panel55"><h2>Kullanım hedeflerim</h2><p>Her hedef anlama listesinde de kalır. Burada sadece seçtiklerini kendin söylemeyi öğrenirsin. ✓ Kullan düğmesine tekrar basarak hedefi kaldırabilirsin; eski kayıtlar korunur.</p><button class="btn-cta" onclick="startProduction55()" ${!due.length?'disabled':''}>${due.length?`5'e kadar hazır kart çalış (${due.length} hazır)`:'Şu an üretim tekrarı hazır değil'}</button><button class="btn-settings" onclick="showScreen('cards');setGoalFilter55('all')">Kartlardan yeni hedef seç</button></section>${pool.map(c=>{const e=p.get(c.id),isDue=dueProd55(c,p);return `<div class="prod-list55"><div><b lang="nl">${esc28(c.dutch)}</b><small>${!e?'İlk üretim':isDue?'Tekrar zamanı geldi':`Sonraki: ${new Date(e.due).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`}</small></div>${isDue?`<button class="goal55 goal-active55" onclick="startProduction55([${c.id}])">Çalış</button>`:''}${goalButton55(c,true)}${removeButton61(c.id)}</div>`;}).join('')||'<p class="prod-empty55">Henüz aktif hedef yok. Kartlarım bölümünde işe uygun bir ifadeyi + Kullan ile seçebilirsin.</p>'}`;return;}
@@ -8232,7 +8289,7 @@ const progressBefore55=renderProgress;
 renderProgress=function(){progressBefore55();const el=document.getElementById('progress-content');if(!el)return;const active=activePool55(),map=prodMap55(),recognition=CARDS.filter(c=>PROGRESS[c.id]?.sr_last_done).length,used=active.filter(c=>map.get(c.id)?.grade==='bildim').length;el.insertAdjacentHTML('afterbegin',`<section class="metrics55"><h3>İki farklı öğrenme sonucu</h3><div><span><b>${recognition}</b> Anlama/önceki tekrar denemesi olan kart</span><span><b>${used} / ${active.length}</b> Aktif hedefte son denemesi “Kendim kullandım”</span></div><p>Öz değerlendirme; otomatik akıcılık ölçümü değildir. Önceki karma geçmiş korunur.</p></section>`);};
 // Navigation labels and primary route, no new permanent bottom-nav item.
 const homeButton55=document.querySelector('.stat-primary');if(homeButton55){homeButton55.onclick=()=>showScreen('tekrar');const label=homeButton55.querySelector('.stat-cta-top');if(label)label.innerHTML=ic('play')+'Bugünün çalışması';}
-const navToday55=document.querySelector('#nav-tekrar > span:last-child');if(navToday55)navToday55.textContent='Bugün';document.querySelector('.bottom-nav').prepend(document.getElementById('nav-tekrar'));const navAudio55=document.querySelector('#nav-sesli > span:last-child');if(navAudio55)navAudio55.textContent='Sesli tekrar';
+const navToday55=document.querySelector('#nav-tekrar > span:last-child');if(navToday55)navToday55.textContent='Bugün';document.querySelector('.bottom-nav').prepend(document.getElementById('nav-tekrar'));const navAudio55=document.querySelector('#nav-sesli > span:last-child');if(navAudio55)navAudio55.textContent='Sesli';
 // Fix older UTC yesterday helper (calendar dates in Europe/Amsterdam/local timezone).
 dayStr35=function(offset){const d=new Date();d.setDate(d.getDate()-offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 
@@ -8458,6 +8515,165 @@ async function remove61(ev,id){
   await task;
  }finally{pending61.delete(id);}
 }
+</script>
+<style id="route-design63">
+/* v63 — daily route and reading surfaces */
+.path63,.routes63 button{background:var(--bg2);border:1px solid var(--border);border-radius:18px;color:var(--text);text-align:left}
+.path63{padding:clamp(16px,3vw,28px);background:linear-gradient(115deg,var(--green-bg),var(--bg2) 85%)}
+.meta63,.row63{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meta63{color:var(--accent);font:750 var(--work-label)/1.4 var(--font);font-variant-numeric:tabular-nums}
+.path63 progress{display:block;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:var(--border);accent-color:var(--accent);margin:8px 0 20px}
+.path63 progress::-webkit-progress-bar{background:var(--border)}
+.path63 progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+.path63 h2{font:600 clamp(1.45rem,calc(1.65rem * var(--ui-scale)),2.15rem)/1.2 var(--font-display)}
+.path63 p{font-size:var(--work-body);line-height:1.55;color:var(--text2);max-width:58ch;margin:7px 0 16px}
+.begin63,.link63,.routes63 button{font:700 var(--work-body)/1.4 var(--font);cursor:pointer;min-height:46px}
+.begin63{border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);padding:13px 22px}
+.row63{margin:18px 0 8px}
+.row63 h2{font:700 1.15rem/1.35 var(--font)}
+.link63{background:transparent;color:var(--accent);border:none;font-size:var(--work-label);text-decoration:underline;text-underline-offset:4px}
+.routes63{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.routes63 button{display:flex;align-items:center;gap:13px;padding:16px;border-radius:14px;overflow-wrap:anywhere}
+.routes63 button:hover{border-color:var(--accent)}
+.routes63 .ic{width:42px;height:42px;padding:9px;flex:none;color:var(--accent);background:var(--green-bg);border-radius:12px}
+.routes63 small{display:block;font:500 var(--work-label)/1.45 var(--font);color:var(--text2);margin-top:3px}
+#screen-practice .work-heading{flex-wrap:wrap}
+#screen-practice .work-hero-head{flex-wrap:wrap}
+#screen-practice .work-select{min-width:0;max-width:100%}
+#screen-practice select{width:100%;max-width:100%;min-height:44px}
+#work-extras{margin-top:16px}
+#work-extras .td35-entry,#work-extras #chosen-review57{display:none}
+.bottom-nav .nav-btn{min-width:0;flex:1 1 0;padding:8px 1px;justify-content:center;min-height:62px;border-top:3px solid transparent}
+.bottom-nav .nav-btn.active{background:var(--green-bg);border-color:var(--accent)}
+.bottom-nav .nav-btn>span:last-child{font-size:clamp(12px,calc(12px * var(--ui-scale)),15px);line-height:1.3;overflow-wrap:anywhere}
+.bottom-nav .nav-btn .ic{width:23px;height:23px}
+.screen{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#screen-cards .fbtn,.work-shell summary,.tekrar-back,.st-navigation53 button,.st-top .st-close,.editor-head .st-close{min-height:44px;min-width:44px}
+#screen-cards .fbtn{font-size:max(13px,calc(13px * var(--ui-scale)))}
+#screen-cards .top-bar{padding-block:12px}
+#screen-cards .search-wrap input,.editor-fields :is(input,textarea,select){font-size:max(16px,calc(16px * var(--ui-scale)))}
+#st-overlay .st-wrap{max-width:680px}
+.name63{font:750 1rem var(--font);color:var(--text2)}
+#st-overlay .st-nl{font-size:clamp(22px,calc(28px * var(--read-scale)),46px);line-height:1.32;overflow-wrap:anywhere}
+#st-overlay .st-nl.long{font-size:clamp(19px,calc(22px * var(--read-scale)),38px);line-height:1.45}
+#st-overlay .st-ans :is(.ex-nl,.ex-tr,.uitleg-box),#st-overlay .st-say{font-size:max(15px,calc(15px * var(--read-scale)));line-height:1.55}
+#st-finish{justify-content:flex-start;padding:12px 0}
+#st-finish .st-actions{flex-wrap:wrap}
+#st-finish .st-btn{flex:1 1 150px;min-height:48px}
+#st-overlay .st-grade{min-width:0;overflow-wrap:anywhere}
+#td35-overlay .st-wrap{height:auto;min-height:100dvh}
+#td35-overlay .st-top,.later-top,.editor-head{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:10px}
+#td35-overlay,.later-ov,.v28-dialog{overscroll-behavior:contain;scroll-padding-block:78px 100px}
+#td35-overlay .st-top,.later-top{padding-top:max(10px,env(safe-area-inset-top))}
+#card-editor{overflow-y:auto}
+#card-editor .editor-fields{min-width:0}
+#card-editor .editor-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+html:has(#card-editor[open]){overflow:hidden}
+:where(.routes63,.path63,.bottom-nav,.work-shell) button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){.bottom-nav .nav-btn{flex-direction:row;gap:9px}.bottom-nav .nav-btn>span:last-child{font-size:15px}
+.path63{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+.path63 :is(.meta63,progress){grid-column:1/-1}.path63 p{grid-column:1;margin-bottom:0}.begin63{grid-column:2;grid-row:3/5}
+}
+@media(max-width:600px){.routes63{grid-template-columns:1fr;gap:8px}.routes63 button{padding:12px}.begin63{width:100%}
+#card-editor{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:94dvh}
+#screen-tekrar .work-heading{margin:16px 0 12px;flex-wrap:wrap}.work-brandbar{padding-block:10px}
+}
+@media(max-width:370px){.bottom-nav .nav-btn>span:last-child{font-size:11.5px}.st-top{gap:6px}.st-grade b{font-size:12px}}
+@media(max-height:650px){#card-editor .editor-foot{position:static}#st-overlay .st-wrap{height:auto;min-height:100dvh}#st-overlay .st-card{overflow:visible;flex:none}#st-overlay .st-session{flex:none}#st-overlay .st-top{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:6px}#screen-cards .top-bar{position:static}}
+</style>
+<script>
+// v63 — Read the live review queues without changing scheduling or cloud data.
+const kvEl63=id=>document.getElementById(id);
+function queue63(){
+ const usable=c=>!DELETED[c.id]&&ready28(c);
+ const due=studyDueCards('all').filter(usable), fresh=studyNewCards('all').filter(usable);
+ const active=prodQueue55().filter(usable);
+ const kind=due.length?'due':fresh.length?'new':active.length?'speak':'work';
+ const ids=(kind==='due'?due:kind==='new'?fresh:active).slice(0,5).map(c=>c.id);
+ return {kind,ids,due:due.length,fresh:fresh.length,active:active.length};
+}
+function begin63(){
+ const plan=queue63();
+ if(plan.kind==='work')showScreen(document.querySelector('#work-home .work-start')?'practice':'cards');
+ else if(plan.kind==='speak')startProduction55(plan.ids);
+ else startStudy(plan.ids);
+}
+function daily63(){
+ const p=queue63(),n=p.ids.length;
+ const count=Number(getTodayCount())||0,goal=Math.max(1,Number(dailyGoal)||5);
+ kvEl63('score63').textContent=count+' / '+goal;
+ kvEl63('goal63').max=goal;kvEl63('goal63').value=Math.min(count,goal);
+ const task={
+  due:['Önce hatırla',p.due+' kartın tekrar zamanı geldi. Cevabı açmadan önce anlamını söyle.',n+' kartı tekrar et'],
+  new:['Yeni bir kalıpla başla','Bugün '+p.fresh+' yeni kart hazır. Anlamını tahmin et, sonra kontrol et.',n+' yeni kart çalış'],
+  speak:['Şimdi kendin söyle','Seçtiğin '+p.active+' ifade hazır. Örneğe bakmadan Hollandaca bir cümle kur.','Aktif kullanıma başla'],
+  work:['Bir iş görüşmesi dene','Bir durumu dinle. Ne söylendiğini anla, sonra aynı durumda kendi cevabını ver.','İş pratiğini aç']
+ }[p.kind];
+ kvEl63('step63').textContent=task[0];kvEl63('prompt63').textContent=task[1];
+ if(p.kind==='work'&&!document.querySelector('#work-home .work-start')){
+  kvEl63('step63').textContent='Kartlarını gözden geçir';
+  kvEl63('prompt63').textContent='Hazır bir tur yok. Kart ekleyebilir veya İş pratiği bölümünden bir durumu geri alabilirsin.';
+  task[2]='Kartları aç';
+ }
+ const btn=kvEl63('begin63');btn.disabled=false;btn.textContent=task[2];
+ kvEl63('chosen63').textContent=p.active?p.active+' ifade seni bekliyor.':activePool55().length?'Hedeflerini gözden geçir.':'Kartlarda “Kullan” ile hedef seç.';
+ const scene=document.querySelector('#work-home h2');
+ kvEl63('scene63').textContent=scene?scene.textContent:'Bir diyaloğu dinle ve yanıt ver.';
+}
+let return63='tekrar',settingsTrigger63=null;
+function back63(){showScreen(return63);settingsTrigger63?.focus({preventScroll:true})}
+const priorScreen63=showScreen;
+showScreen=function(name){
+ const from=currentScreen;
+ if(name==='settings'&&['cards','tekrar'].includes(from)){return63=from;settingsTrigger63=document.activeElement;}
+ priorScreen63(name);
+ if(name==='practice')Werktaal.renderHome();
+ const parent={werk:'practice',produce55:'tekrar',listen:'sesli',settings:return63,trash:return63}[name]||name;
+ document.querySelectorAll('.bottom-nav .nav-btn').forEach(button=>{
+  const active=button.id==='nav-'+parent;
+  button.classList.toggle('active',active);
+  if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ });
+ if(from!==name){
+  window.scrollTo(0,0);
+  const title=kvEl63('screen-'+name)?.querySelector('h1,h2');
+  if(title&&name!=='werk'){title.tabIndex=-1;title.focus({preventScroll:true})}
+ }
+};
+const priorToday63=renderTekrar;
+renderTekrar=function(){priorToday63();daily63()};
+const priorStats63=updateStats;
+updateStats=function(){priorStats63();if(currentScreen==='tekrar'&&!kvEl63('st-overlay').classList.contains('show'))daily63()};
+const priorFinish63=stFinish;
+stFinish=function(){
+ priorFinish63();
+ const title=document.querySelector('#st-finish .st-fin-title');
+ if(title){kvEl63('st-finish').scrollTop=0;title.focus({preventScroll:true})}
+};
+
+function bindDialog63(open,close,id,selector){
+ let trigger;
+ return [function(){
+  trigger=document.activeElement;open();
+  const el=kvEl63(id);el.scrollTop=0;setStudyInert28(true);
+  el.querySelector(selector)?.focus({preventScroll:true});
+ },function(){
+  close();
+  if(!document.querySelector('.st-overlay.show,.later-ov.show'))setStudyInert28(false);
+  if(trigger?.isConnected)trigger.focus({preventScroll:true});
+ }];
+}
+[openToday35,closeToday35]=bindDialog63(openToday35,closeToday35,'td35-overlay','.st-close');
+[openLater39,closeLater39]=bindDialog63(openLater39,closeLater39,'later-ov','.later-close');
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||document.querySelector('dialog[open]'))return;
+ const modal=document.querySelector('.later-ov.show')||document.querySelector('.st-overlay.show');
+ if(!modal)return;
+ const list=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea,select,summary,a[href],[tabindex="0"]')].filter(el=>el.getClientRects().length&&!el.closest('[inert]'));
+ const i=list.indexOf(document.activeElement);
+ if(list.length&&(i<0||(e.shiftKey?i===0:i===list.length-1))){e.preventDefault();list[e.shiftKey?list.length-1:0].focus()}
+});
+
 </script>
 <script>initSecure41();</script>
 </body>
