@@ -2,6 +2,17 @@
 
 Sosyal danışmanlık ofisinde kullanılan Hollandaca kelime ve kalıpları kartlarla çalışmak için bir PWA. Hatırla bölümünde kullanıcı cevabı kendisi üretir, sesli tekrarda söyleyiş çalışır. Werktaal bölümünde işyeri konuşmalarını dinler ve yanıt verme alıştırması yapar.
 
+## v66 · Bugün ekranı denemesi
+
+İlk beş kart etkinliğine kadar zamanı gelen kartlar öncelikli. Ardından varsa aktif kullanım ve iş pratiği önerilir. Bu öneriler diğer turları kilitlemez. Günlük toplam mevcut kart etkinliklerini, değerlendirilen aktif kullanım denemelerini ve tamamlanan iş pratiği adımlarını içerir. Bu sayı başarı puanı değildir. Eski kayıtlar yeniden yazılmaz.
+
+Deneme verisiyle kontrol
+
+1. Beşten fazla zamanı gelen kart ve bir aktif kullanım hedefi hazırla. Bugün üzerinden beş kart çalış. Bir yanıtı ikinci kez açınca sayaç artmamalı. Yenilemeden sonra sonuç korunmalı.
+2. Aktif kullanımda bir ifadeyi değerlendir. Bugün ekranında aktif kullanım sayısı bir artmalı. İş pratiğine girip yanıt vermeden dönünce toplam değişmemeli. Bir adım tamamlanınca toplam bir artmalı.
+3. Bugün ve İlerleme toplamlarını karşılaştır. Tasarım stüdyosunda örnek anlamı açıp kapatmak toplamı değiştirmemeli.
+4. Mobil ve geniş ekranda kart listesini kaydır, İş pratiğine geç ve tarayıcıdan geri dön. Liste konumu korunmalı. Tab ve Enter ile kısayolları dene.
+
 ## v64 · Tasarım stüdyosu
 
 Ayarlar’da kart biçimi ve görsel tercihler değiştirilebilir. `studio-v64.css` çevrimdışı simgeleri ve Microsoft MIT lisansını içerir.
@@ -22,7 +33,7 @@ Derleme adımı yoktur. Depo kökünü statik dosya olarak sun. Yerel deneme iç
 | [werktaal-v57.js](werktaal-v57.js) ve [werktaal-kantoor-v57.js](werktaal-kantoor-v57.js) | Alıştırma akışı ve ana uygulamayla bağlantısı |
 | [manifest.json](manifest.json), [sw.js](sw.js) ve kökteki ikonlar | Ana ekrana kurulum ve çevrimdışı açılış |
 
-Werktaal dosyalarının yükleme sırasını `index.html` belirler. Bu CSS/JS dosyası `sw.js` içindeki `ASSETS` listesinde de bulunur. Dosya değiştirirken iki listeyi birlikte kontrol et. Uygulama önbelleğinin anahtarı `woordenschat-v64`, hatırlatma ayarlarının önbelleği `kv-reminder` olarak tanımlıdır.
+Werktaal dosyalarının yükleme sırasını `index.html` belirler. Bu CSS/JS dosyası `sw.js` içindeki `ASSETS` listesinde de bulunur. Dosya değiştirirken iki listeyi birlikte kontrol et. Uygulama önbelleğinin anahtarı `woordenschat-v66-trial`, hatırlatma ayarlarının önbelleği `kv-reminder` olarak tanımlıdır.
 
 ## Kayıtlar ve güncelleme kontrolü
 
