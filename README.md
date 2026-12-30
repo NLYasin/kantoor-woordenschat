@@ -33,9 +33,11 @@ Derleme adımı yoktur. Depo kökünü statik dosya olarak sun. Yerel deneme iç
 | [werktaal-v57.js](werktaal-v57.js) ve [werktaal-kantoor-v57.js](werktaal-kantoor-v57.js) | Alıştırma akışı ve ana uygulamayla bağlantısı |
 | [manifest.json](manifest.json), [sw.js](sw.js) ve kökteki ikonlar | Ana ekrana kurulum ve çevrimdışı açılış |
 
-Werktaal dosyalarının yükleme sırasını `index.html` belirler. Bu CSS/JS dosyası `sw.js` içindeki `ASSETS` listesinde de bulunur. Dosya değiştirirken iki listeyi birlikte kontrol et. Uygulama önbelleğinin anahtarı `woordenschat-v66-trial`, hatırlatma ayarlarının önbelleği `kv-reminder` olarak tanımlıdır.
+Werktaal dosyalarının yükleme sırasını `index.html` belirler. Bu CSS/JS dosyası `sw.js` içindeki `ASSETS` listesinde de bulunur. Dosya değiştirirken iki listeyi birlikte kontrol et. Uygulama önbelleğinin anahtarı `woordenschat-v66-backup-label`, hatırlatma ayarlarının önbelleği `kv-reminder` olarak tanımlıdır.
 
 ## Kayıtlar ve güncelleme kontrolü
+
+Tam yedekte `version` (yedek veri biçimi, 57) ile `appVersion` (uygulama sürümü, ör. 66) ayrıdır. Dosya adı ikisini de belirtir; ör. `kantoor-woordenschat-v66-format57-TAM-yedek-…json`. Eski v57 yedekleri geri yüklenebilir. Düzeltme dosyaları Ayarlar → Düzeltme Dosyası Yükle ile uygulanır, yeni kart eklenmez.
 
 Kartlar, ilerleme ve uygulama durumu için Supabase'de `cards`, `progress` ve `app_state` kullanılır. Güncellemeden önce Ayarlar'dan yedek al. Çevrimdışıyken bekleyen kayıtların eşitlenmesi için bağlantı geri geldiğinde uygulamayı aç.
 
