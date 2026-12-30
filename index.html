@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kantoor Woordenschat · v65</title>
+<title>Kantoor Woordenschat · v66 deneme</title>
 
 <!-- App-achtig gedrag: voeg toe aan beginscherm (iOS & Android) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1807,16 +1807,17 @@ SOFTWARE.
     <div class="work-heading"><h1>Bugün</h1><time id="work-date"></time></div>
     <section class="path63" aria-labelledby="step63">
       <div class="meta63"><span>Günlük hedef</span><strong id="score63"></strong></div>
-      <progress id="goal63" max="1" value="0" aria-label="Günlük etkinlik hedefi"></progress>
+      <progress aria-describedby="parts66" id="goal63" max="1" value="0" aria-label="Günlük etkinlik hedefi"></progress>
+      <div id="parts66" class="meta63"></div>
       <h2 id="step63">Kısa bir turla başla</h2>
       <p id="prompt63">Kartlar hazırlanıyor…</p>
       <button class="begin63" id="begin63" type="button" onclick="begin63()" disabled>Hazırlanıyor…</button>
     </section>
-    <div class="row63"><h2>Çalışma yolu</h2><button class="link63" onclick="openToday35()">Bugünkü kayıtlar</button></div>
+    <div class="row63"><h2>Kısayollar</h2><button class="link63" onclick="openToday35()">Kart geçmişi</button></div>
     <div class="routes63">
       <button onclick="showScreen('practice')"><svg class="ic"><use href="#i-messages63"/></svg><span><b>İş pratiği</b><small id="scene63">Bir diyaloğu dinle ve yanıt ver.</small></span></button>
       <button onclick="showProductionList55()"><svg class="ic"><use href="#i-target"/></svg><span><b>Aktif kullanım</b><small id="chosen63">Seçtiğin ifadeleri kendin kur.</small></span></button>
-      <button onclick="showScreen('sesli')"><svg class="ic"><use href="#i-microphone"/></svg><span><b>Sesli tekrar</b><small>Telaffuz çalış. Kart tarihleri değişmez.</small></span></button>
+      <button onclick="showScreen('sesli')"><svg class="ic"><use href="#i-microphone"/></svg><span><b>Sesli tekrar</b><small>Dinle ve sesli tekrarla.</small></span></button>
       <button onclick="openLater39()"><svg class="ic"><use href="#i-pin"/></svg><span><b>Sonra bak</b><small>Kaydettiğin kartlara dön.</small></span></button>
     </div>
     <details id="work-extras" class="work-extras">
@@ -2536,7 +2537,7 @@ function recordActivity() {
   myActivity[today] = (myActivity[today] || 0) + 1;
   recomputeTotals();
   saveActivityLog();
-  const todayCount = activityLog[today];
+  const todayCount = getTodayCount();
   const wasAtGoal = todayCount === dailyGoal;
   if (wasAtGoal) showCelebration('🎯', 'Günlük hedefe ulaştın!');
   checkStreakMilestone();
@@ -2544,15 +2545,41 @@ function recordActivity() {
   updateStats();
 }
 
-function getTodayCount() { return activityLog[todayStr()] || 0; }
+// Derive totals from the existing event logs. Never write these sums back to a device log.
+function goalDays66(){
+  const days = new Map();
+  function day(key){
+    if (!days.has(key)) days.set(key,{cards:0,active:0,work:0,total:0});
+    return days.get(key);
+  }
+  for(const [key,value] of Object.entries(activityLog)){
+    const d=day(key);
+    d.cards=d.total=Number(value)||0;
+  }
+  function add(events,field){
+    const seen=new Set();
+    for(const e of events){
+      if(!e.id || !e.day || seen.has(e.id)) continue;
+      seen.add(e.id);
+      const d=day(e.day);
+      d[field]++;
+      d.total++;
+    }
+  }
+  add(prodEvents55(),'active');
+  if(typeof werkEvents56==='function') add(werkEvents56(),'work');
+  day(todayStr());
+  return days;
+}
+function getTodayCount(days=goalDays66()){return days.get(todayStr())?.total || 0;}
 
-function calcStreak() {
+function calcStreak(days=goalDays66()) {
   let streak = 0;
   const today = new Date();
   for (let i = 0; i < 365; i++) {
     const d = new Date(today); d.setDate(d.getDate() - i);
     const key = [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
-    if (activityLog[key] && activityLog[key] > 0) streak++;
+    if (days.get(key)?.total > 0) streak++;
     else if (i > 0) break; // bugün çalışılmamışsa streak kırılmaz henüz, dün yoksa kırılır
   }
   return streak;
@@ -2612,9 +2639,10 @@ function renderProgress() {
   const el = document.getElementById('progress-content');
   if (!el) return;
 
-  const streak = calcStreak();
+  const goalDays=goalDays66();
+  const streak = calcStreak(goalDays);
   const badge = getStreakBadge(streak);
-  const todayCount = getTodayCount();
+  const todayCount = getTodayCount(goalDays);
   const goalPct = Math.min(100, Math.round((todayCount / dailyGoal) * 100));
   const goalDone = todayCount >= dailyGoal;
   const workedToday = todayCount > 0;
@@ -2668,12 +2696,12 @@ function renderProgress() {
     </div>
 
     <div class="progress-section">
-      ${renderCalendarView()}
+      ${renderCalendarView(goalDays)}
     </div>
 
     <div class="progress-section">
       <div class="tc-title">${ic('chart')}Son 10 Hafta</div>
-      ${renderHeatmap()}
+      ${renderHeatmap(goalDays)}
     </div>
   `;
 }
@@ -2767,7 +2795,7 @@ function calNext() {
   renderProgress();
 }
 
-function renderCalendarView() {
+function renderCalendarView(goalDays=goalDays66()) {
   const now = new Date();
   const todayKey = todayStr();
   const monthNames = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -2789,7 +2817,7 @@ function renderCalendarView() {
   for (let d = 1; d <= daysInMonth; d++) {
     const dateObj = new Date(calViewYear, calViewMonth, d);
     const key = progressDayKey(dateObj);
-    const count = activityLog[key] || 0;
+    const count = goalDays.get(key)?.total || 0;
     const isTodayCell = key === todayKey;
     const isFuture = dateObj > now && !isTodayCell;
 
@@ -2839,7 +2867,7 @@ function renderCalendarView() {
   `;
 }
 
-function renderHeatmap() {
+function renderHeatmap(goalDays=goalDays66()) {
   const today = new Date();
   const dayOfWeek = today.getDay(); // 0=Sun
   // 70 gün geriye git, haftanın başından başlat
@@ -2855,7 +2883,7 @@ function renderHeatmap() {
 
   let cells = days.map(d => {
     const key = progressDayKey(d);
-    const count = activityLog[key] || 0;
+    const count = goalDays.get(key)?.total || 0;
     const isToday = key === todayStr();
     let lvl = 0;
     if (count >= 10) lvl = 4;
@@ -8531,6 +8559,12 @@ async function remove61(ev,id){
 .meta63{color:var(--accent);font:750 var(--work-label)/1.4 var(--font);font-variant-numeric:tabular-nums}
 .path63 progress{display:block;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:var(--border);accent-color:var(--accent);margin:8px 0 20px}
 .path63 progress::-webkit-progress-bar{background:var(--border)}
+#parts66{grid-column:1/-1;justify-content:flex-start;gap:4px 16px;margin:-8px 0 16px;font-weight:600}
+#parts66:empty{display:none}
+.routes63 button>span{min-width:0}
+.routes63 button>.ic{flex-shrink:0}
+#screen-tekrar .link63{min-height:44px;padding-inline:4px}
+.path63 #begin63{overflow-wrap:anywhere;min-height:48px}
 .path63 progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
 .path63 h2{font:600 clamp(1.45rem,calc(1.65rem * var(--ui-scale)),2.15rem)/1.2 var(--font-display)}
 .path63 p{font-size:var(--work-body);line-height:1.55;color:var(--text2);max-width:58ch;margin:7px 0 16px}
@@ -8579,7 +8613,7 @@ html:has(#card-editor[open]){overflow:hidden}
 :where(.routes63,.path63,.bottom-nav,.work-shell) button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(min-width:760px){.bottom-nav .nav-btn{flex-direction:row;gap:9px}.bottom-nav .nav-btn>span:last-child{font-size:15px}
 .path63{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
-.path63 :is(.meta63,progress){grid-column:1/-1}.path63 p{grid-column:1;margin-bottom:0}.begin63{grid-column:2;grid-row:3/5}
+.path63 :is(.meta63,progress){grid-column:1/-1}.path63 p{grid-column:1;margin-bottom:0}.begin63{grid-column:2;grid-row:3/5}.path63 #parts66:not(:empty)~.begin63{grid-row:4/6}
 }
 @media(max-width:600px){.routes63{grid-template-columns:1fr;gap:8px}.routes63 button{padding:12px}.begin63{width:100%}
 #card-editor{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:94dvh}
@@ -8591,13 +8625,21 @@ html:has(#card-editor[open]){overflow:hidden}
 <script>
 // v63 — Read the live review queues without changing scheduling or cloud data.
 const kvEl63=id=>document.getElementById(id);
+// Start with a short review. Offer both kinds of production before more new cards.
+function suggest66(due,fresh,active,workReady,stats){
+ if(due && stats.cards<5) return 'due';
+ if(active && !stats.active) return 'speak';
+ if(workReady && !stats.work && (stats.cards || stats.active || !fresh)) return 'work';
+ return due?'due':fresh?'new':active?'speak':'work';
+}
 function queue63(){
  const usable=c=>!DELETED[c.id]&&ready28(c);
  const due=studyDueCards('all').filter(usable), fresh=studyNewCards('all').filter(usable);
  const active=prodQueue55().filter(usable);
- const kind=due.length?'due':fresh.length?'new':active.length?'speak':'work';
+ const stats=goalDays66().get(todayStr());
+ const kind=suggest66(due.length,fresh.length,active.length,!!document.querySelector('#work-home .work-start'),stats);
  const ids=(kind==='due'?due:kind==='new'?fresh:active).slice(0,5).map(c=>c.id);
- return {kind,ids,due:due.length,fresh:fresh.length,active:active.length};
+ return {kind,ids,stats,due:due.length,fresh:fresh.length,active:active.length};
 }
 function begin63(){
  const plan=queue63();
@@ -8607,14 +8649,23 @@ function begin63(){
 }
 function daily63(){
  const p=queue63(),n=p.ids.length;
- const count=Number(getTodayCount())||0,goal=Math.max(1,Number(dailyGoal)||5);
+ const count=p.stats.total,goal=Math.max(1,Number(dailyGoal)||5);
+ const parts=kvEl63('parts66');
+ parts.replaceChildren();
+ if(count){
+  for(const [field,label] of [['cards','Kart'],['active','Aktif kullanım'],['work','İş pratiği']]){
+   const item=document.createElement('span');
+   item.textContent=label+' · '+p.stats[field];
+   parts.append(item);
+  }
+ }
  kvEl63('score63').textContent=count+' / '+goal;
  kvEl63('goal63').max=goal;kvEl63('goal63').value=Math.min(count,goal);
  const task={
   due:['Önce hatırla',p.due+' kartın tekrar zamanı geldi. Cevabı açmadan önce anlamını söyle.',n+' kartı tekrar et'],
   new:['Yeni bir kalıpla başla','Bugün '+p.fresh+' yeni kart hazır. Anlamını tahmin et, sonra kontrol et.',n+' yeni kart çalış'],
-  speak:['Şimdi kendin söyle','Seçtiğin '+p.active+' ifade hazır. Örneğe bakmadan Hollandaca bir cümle kur.','Aktif kullanıma başla'],
-  work:['Bir iş görüşmesi dene','Bir durumu dinle. Ne söylendiğini anla, sonra aynı durumda kendi cevabını ver.','İş pratiğini aç']
+  speak:['Şimdi kendin söyle','Seçtiğin '+p.active+' ifade hazır. Örneğe bakmadan bir cümle kur.',n+' ifadeyi kullan'],
+  work:['Bir iş görüşmesi dene','Bir konuşma seç. Dinle veya kendi cevabını ver.','İş pratiğini aç']
  }[p.kind];
  kvEl63('step63').textContent=task[0];kvEl63('prompt63').textContent=task[1];
  if(p.kind==='work'&&!document.querySelector('#work-home .work-start')){
@@ -8788,6 +8839,7 @@ sync();
  const allowed=['tekrar','cards','practice','sesli','progress','settings','trash'], get=()=>currentScreen, key='studyPage65';
  const previous=showScreen;
  let moving=false;
+ const positions=new Map();
  function remember(replace){
   const page=get();
   if(!allowed.includes(page))return;
@@ -8799,14 +8851,19 @@ sync();
  }
  remember(true);
  showScreen=function(...args){
-  const before=get(),result=previous.apply(this,args);
+  const before=get();
+  if(allowed.includes(before))positions.set(before,window.scrollY);
+  const result=previous.apply(this,args);
   if(!moving&&before!==get())remember(false);
   return result;
  };
  window.addEventListener('popstate',e=>{
   const page=e.state?.[key];if(!allowed.includes(page)||page===get())return;
   moving=true;
-  try{showScreen(page);window.scrollTo(0,0);}finally{moving=false}
+  try{
+   showScreen(page);
+   window.scrollTo({top:positions.get(page)||0,behavior:'instant'});
+  }finally{moving=false}
  });
 })();
 </script>
