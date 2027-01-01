@@ -2,6 +2,12 @@
 
 Sosyal danışmanlık ofisinde kullanılan Hollandaca kelime ve kalıpları kartlarla çalışmak için bir PWA. Hatırla bölümünde kullanıcı cevabı kendisi üretir, sesli tekrarda söyleyiş çalışır. Werktaal bölümünde işyeri konuşmalarını dinler ve yanıt verme alıştırması yapar.
 
+## v67 · Ortak çalışma
+
+Bugün ekranında dört yol: Hatırla, Aktif kullanım, Dinle ve söyle, İş pratiği. Her yol aynı günlük etkinlik ve süre hedeflerine katkı sağlar. Dinleme oynatıcısında gerçekten tamamlanan her farklı kart günlük toplamda bir kez sayılır; aynı kartı dinleyip elle sesli tekrar işaretlemek ikinci otomatik dinleme puanı oluşturmaz. Sesli tekrar kayıtları korunur, dinleme aralıklı tekrar takvimini değiştirmez. Süre çalışma ekranı açıkken veya oynatıcı arka planda çalarken ölçülür; ayarlar, genel ilerleme ve ana ekran sayılmaz. Eski kayıtlar korunur; geçmişte kaydedilmemiş dinleme ve süreler yeniden oluşturulmaz.
+
+Otomatik kontrol: `node check-unified-work.cjs`. Mobil cihazda ayrıca 40 farklı kart dinle, aynı kartı yeniden dinle, birkaçını elle sesli tekrar olarak işaretle, diğer çalışma türlerinden ek etkinlik yap, Bugün ve İlerleme ekranlarını karşılaştır. Çalışma ekranları arasındaki geçişte ve arka planda dinlemede süreyi, PWA güncellemesini ve tasarım stüdyosundaki tüm biçimleri kontrol et.
+
 ## v66 · Bugün ekranı denemesi
 
 İlk beş kart etkinliğine kadar zamanı gelen kartlar öncelikli. Ardından varsa aktif kullanım ve iş pratiği önerilir. Bu öneriler diğer turları kilitlemez. Günlük toplam mevcut kart etkinliklerini, değerlendirilen aktif kullanım denemelerini ve tamamlanan iş pratiği adımlarını içerir. Bu sayı başarı puanı değildir. Eski kayıtlar yeniden yazılmaz.
