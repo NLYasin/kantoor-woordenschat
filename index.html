@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kantoor Woordenschat · v66 deneme</title>
+<title>Kantoor Woordenschat · v67</title>
 
 <!-- App-achtig gedrag: voeg toe aan beginscherm (iOS & Android) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1809,19 +1809,21 @@ SOFTWARE.
       <div class="meta63"><span>Günlük hedef</span><strong id="score63"></strong></div>
       <progress aria-describedby="parts66" id="goal63" max="1" value="0" aria-label="Günlük etkinlik hedefi"></progress>
       <div id="parts66" class="meta63"></div>
+      <div id="time67" class="meta63" aria-label="Bugünkü çalışma süresi"></div>
       <h2 id="step63">Kısa bir turla başla</h2>
       <p id="prompt63">Kartlar hazırlanıyor…</p>
       <button class="begin63" id="begin63" type="button" onclick="begin63()" disabled>Hazırlanıyor…</button>
     </section>
-    <div class="row63"><h2>Kısayollar</h2><button class="link63" onclick="openToday35()">Kart geçmişi</button></div>
+    <div class="row63"><h2>Çalışma biçimleri</h2><button class="link63" onclick="openToday35()">Kart geçmişi</button></div>
     <div class="routes63">
-      <button onclick="showScreen('practice')"><svg class="ic"><use href="#i-messages63"/></svg><span><b>İş pratiği</b><small id="scene63">Bir diyaloğu dinle ve yanıt ver.</small></span></button>
+      <button onclick="openRecall67()"><svg class="ic"><use href="#i-cards63"/></svg><span><b>Hatırla</b><small id="recall67">Kartları hatırla ve değerlendir.</small></span></button>
       <button onclick="showProductionList55()"><svg class="ic"><use href="#i-target"/></svg><span><b>Aktif kullanım</b><small id="chosen63">Seçtiğin ifadeleri kendin kur.</small></span></button>
-      <button onclick="showScreen('sesli')"><svg class="ic"><use href="#i-microphone"/></svg><span><b>Sesli tekrar</b><small>Dinle ve sesli tekrarla.</small></span></button>
-      <button onclick="openLater39()"><svg class="ic"><use href="#i-pin"/></svg><span><b>Sonra bak</b><small>Kaydettiğin kartlara dön.</small></span></button>
+      <button onclick="showScreen('sesli')"><svg class="ic"><use href="#i-microphone"/></svg><span><b>Dinle ve söyle</b><small id="audio67">Dinleme ve sesli tekrar.</small></span></button>
+      <button onclick="showScreen('practice')"><svg class="ic"><use href="#i-messages63"/></svg><span><b>İş pratiği</b><small id="scene63">Bir diyaloğu dinle ve yanıt ver.</small></span></button>
     </div>
     <details id="work-extras" class="work-extras">
-      <summary>Diğer turlar ve tekrar takvimi</summary>
+      <summary>Çalışma seçenekleri ve tekrar takvimi</summary>
+      <button type="button" class="link63" onclick="openLater39()">Sonra bak · kayıtlı kartlar</button>
       <button type="button" id="due-review57" class="work-due57" onclick="startDueReview57()" hidden><strong id="due-count57">0</strong><span>kartın tekrar zamanı geldi</span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
 
       <button type="button" id="chosen-review57" class="work-personal-link" onclick="showProductionList55()" hidden>Seçili ifadelerimi çalış</button>
@@ -1855,7 +1857,7 @@ SOFTWARE.
 <button type="button" id="undo65" hidden>İlk seçimden önceki görünüme dön</button>
 </div><div class="grid64"><label>Renk<select name="palette"><option value="lagoon">Laguna</option><option value="plum">Mor</option><option value="terra">Kiremit</option></select></label><label>Simgeler<select name="icons"><option value="volume">3B</option><option value="color">Renkli</option><option value="line">Çizgisel</option></select></label><label>Kart biçimi<select name="format"><option value="focus">Odak</option><option value="note">Defter</option><option value="compact">Kompakt</option></select></label><label>Efektler<select name="motion"><option value="soft">Yumuşak geçiş</option><option value="full">Etkileşimli</option><option value="off">Kapalı</option></select></label></div><details><summary>Yerleşim, yazı ve yüzey</summary><div class="grid64"><label>Geniş ekranda<select name="columns"><option value="one">Tek sütun</option><option value="two">İki sütun</option></select></label><label>Boşluklar<select name="density"><option value="normal">Dengeli</option><option value="tight">Sıkı</option><option value="airy">Ferah</option></select></label><label>Köşeler<select name="edge"><option value="normal">Oval</option><option value="round">Yuvarlak</option><option value="square">Hafif yuvarlak</option></select></label><label>Gölge<select name="depth"><option value="soft">Hafif</option><option value="lift">Kabartmalı</option><option value="flat">Yok</option></select></label><label>Başlık yazısı<select name="face"><option value="serif">Kitap</option><option value="sans">Modern</option><option value="system">Sistem</option></select></label><label>Arka plan<select name="ground"><option value="wash">Geçişli</option><option value="dots">Noktalı</option><option value="plain">Düz</option></select></label></div></details><p role="status"></p><button type="button" id="classic64">v63 görünümüne dön</button></section>
   <div class="settings-section">
-    <div class="settings-section-title">Görünüm · v65</div>
+    <div class="settings-section-title">Görünüm · v67</div>
     <div class="settings-row">
       <div>
         <div class="settings-row-label">Tema</div>
@@ -2057,7 +2059,7 @@ SOFTWARE.
 <div class="screen" id="screen-listen">
   <div class="tekrar-header">
     <button class="tekrar-back" onclick="showScreen('sesli')"><svg class="ic"><use href="#i-arrow-left"/></svg>Sesli tekrar</button>
-    <h2><svg class="ic"><use href="#i-headphones"/></svg>Dinleme Modu</h2>
+    <h2><svg class="ic"><use href="#i-headphones"/></svg>Dinleme ve sesli tekrar</h2>
     <span class="tc" id="listen-progress-text"></span>
   </div>
   <div id="listen-content"></div>
@@ -2085,7 +2087,7 @@ SOFTWARE.
   <button type="button" class="nav-btn" id="nav-practice" onclick="showScreen('practice')"><span class="nav-icon"><svg class="ic"><use href="#i-messages63"/></svg></span><span>İş pratiği</span></button>
   <button class="nav-btn" id="nav-sesli" onclick="showScreen('sesli')">
     <span class="nav-icon"><svg class="ic"><use href="#i-microphone"/></svg></span>
-    <span>Sesli</span>
+    <span>Dinle/Söyle</span>
   </button>
   <button class="nav-btn" id="nav-progress" onclick="showScreen('progress')">
     <span class="nav-icon"><svg class="ic"><use href="#i-chart"/></svg></span>
@@ -2477,42 +2479,63 @@ async function refreshFromServer(force) {
   if (currentScreen === 'progress') renderProgress();
 }
 
-function startSession() {
-  if (!sessionStart) sessionStart = Date.now();
+// One clock for all practice screens. The daily minute target reads this same log.
+let pageActive67=true;
+function workClock67(){
+ if(!pageActive67)return false;
+ if(currentScreen==='listen'&&listenPlaying)return true;
+ if(document.hidden)return false;
+ if(document.getElementById('st-overlay')?.classList.contains('show'))return !!st&&st.i<st.queue.length;
+ return ['cards','sesli','werk'].includes(currentScreen)||
+   (currentScreen==='produce55'&&!!produceSession55&&produceSession55.i<produceSession55.queue.length)||
+   (currentScreen==='listen'&&!listenSetupMode);
 }
-function stopSession() {
-  if (!sessionStart) return;
-  const elapsed = Math.round((Date.now() - sessionStart) / 1000);
-  sessionStart = null;
-  if (elapsed < 2) return; // 2 saniyeden kısa sayma
-  const today = todayStr();
-  myTime[today] = (myTime[today] || 0) + elapsed;
-  recomputeTotals();
-  saveTimeLog();
-  if (currentScreen === 'progress') renderProgress();
+function creditTime67(from,to){
+ let changed=false;
+ while(from<to){
+  const d=new Date(from), midnight=new Date(d);midnight.setHours(24,0,0,0);
+  const end=Math.min(to,midnight.getTime()),secs=(end-from)/1000;
+  const day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  myTime[day]=(Number(myTime[day])||0)+secs;
+  changed=true;from=end;
+ }
+ return changed;
 }
-
-function initSessionTracking() {
-  // Sayfa görünürlüğü değişince
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { stopSession(); pushState(true); }
-    else { startSession(); refreshFromServer(false); }
-  });
-  // Sayfa kapanınca
-  window.addEventListener('beforeunload', () => { stopSession(); pushState(true); });
-  window.addEventListener('pagehide', () => { stopSession(); pushState(true); });
-  // Başlat
-  if (!document.hidden) startSession();
+function stopSession(){
+ if(sessionStart===null)return;
+ const from=sessionStart;sessionStart=null;
+ const now=Date.now();
+ if(creditTime67(from,now)){recomputeTotals();saveTimeLog();}
 }
-
-function getTodaySeconds() {
-  // Aktif oturumu da dahil et
-  const saved = timeLog[todayStr()] || 0;
-  const active = sessionStart ? Math.round((Date.now() - sessionStart) / 1000) : 0;
-  return saved + active;
+function startSession(){
+ if(sessionStart===null&&workClock67())sessionStart=Date.now();
+}
+function syncClock67(checkpoint=false){
+ if(sessionStart!==null&&(checkpoint||!workClock67()))stopSession();
+ startSession();
+ const el=document.getElementById('time67');
+ if(el)el.textContent='Bugün '+formatDuration(getTodaySeconds())+' / '+smartMinutes41+' dk';
+}
+function initSessionTracking(){
+ document.addEventListener('visibilitychange',()=>{
+   syncClock67(true);
+   if(document.hidden)pushState(true);else refreshFromServer(false);
+ });
+ window.addEventListener('pagehide',()=>{pageActive67=false;stopSession();pushState(true);});
+ window.addEventListener('beforeunload',()=>{pageActive67=false;stopSession();pushState(true);});
+ window.addEventListener('pageshow',()=>{pageActive67=true;syncClock67();});
+ // Checkpoint during long sessions, so a reload does not lose the entire session.
+ setInterval(()=>syncClock67(true),10000);
+ startSession();
+}
+function getTodaySeconds(){
+ const now=Date.now(),midnight=new Date(now);midnight.setHours(0,0,0,0);
+ const active=sessionStart===null?0:Math.max(0,now-Math.max(sessionStart,midnight.getTime()))/1000;
+ return Math.floor((Number(timeLog[todayStr()])||0)+active);
 }
 
 function formatDuration(seconds) {
+  seconds=Math.floor(Math.max(0,Number(seconds)||0));
   if (seconds < 60) return seconds + ' sn';
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
@@ -2546,10 +2569,26 @@ function recordActivity() {
 }
 
 // Derive totals from the existing event logs. Never write these sums back to a device log.
+// A completed playback is recorded once per card per device/day.
+function heardEvents67(){
+ const events=new Map();
+ for(const [k,v] of Object.entries(rows28))if(k.startsWith('heard67:')&&Array.isArray(v))for(const e of v){
+  if(e?.id&&e.day&&Number.isFinite(Number(e.cardId))&&(!rows28.review_reset_at||e.at>rows28.review_reset_at))events.set(e.id,e);
+ }
+ return [...events.values()];
+}
+let heardSession67=new Set();
+function noteHeard67(card){
+ heardSession67.add(Number(card.id));
+ const day=todayStr(),key='heard67:'+DEVICE_ID+':'+day;
+ const prior=rows28[key]||[];
+ if(prior.some(e=>Number(e.cardId)===Number(card.id)&&(!rows28.review_reset_at||e.at>rows28.review_reset_at)))return;
+ state28(key,[...prior,{id:DEVICE_ID+':'+Date.now()+':'+card.id+':'+Math.random().toString(36).slice(2),cardId:Number(card.id),day,at:new Date().toISOString()}]);
+}
 function goalDays66(){
   const days = new Map();
   function day(key){
-    if (!days.has(key)) days.set(key,{cards:0,active:0,work:0,total:0});
+    if (!days.has(key)) days.set(key,{cards:0,active:0,work:0,said:0,heard:0,audio:0,total:0});
     return days.get(key);
   }
   for(const [key,value] of Object.entries(activityLog)){
@@ -2565,6 +2604,28 @@ function goalDays66(){
       d[field]++;
       d.total++;
     }
+  }
+  // Existing activity counters already include manually marked spoken repetitions.
+  // Show them separately, without adding them a second time.
+  const saidByDay=new Map(), heardByDay=new Map();
+  for(const src of [myRehearse,otherRehearse])for(const [id,dates] of Object.entries(src||{}))for(const [key,n] of Object.entries(dates||{})){
+    if(!(Number(n)>0))continue;
+    const d=day(key);d.said+=Number(n);
+    if(!saidByDay.has(key))saidByDay.set(key,new Set());
+    saidByDay.get(key).add(Number(id));
+  }
+  for(const e of heardEvents67()){
+    if(!heardByDay.has(e.day))heardByDay.set(e.day,new Set());
+    heardByDay.get(e.day).add(Number(e.cardId));
+  }
+  for(const [key,ids] of heardByDay)day(key).heard=ids.size;
+  for(const [key,d] of days){
+    const counted=Math.min(d.cards,d.said);
+    d.cards-=counted;
+    const said=saidByDay.get(key)||new Set(),heard=heardByDay.get(key)||new Set();
+    const extra=[...heard].filter(id=>!said.has(id)).length;
+    d.audio=d.said+extra;
+    d.total+=d.audio-counted;
   }
   add(prodEvents55(),'active');
   if(typeof werkEvents56==='function') add(werkEvents56(),'work');
@@ -2715,7 +2776,7 @@ function renderTimeStats() {
   // Son 7 günün süresi
   const last7 = Array.from({length:7}, (_,i) => {
     const d = new Date(); d.setDate(d.getDate()-i);
-    return timeLog[progressDayKey(d)] || 0;
+    return i===0 ? todaySec : timeLog[progressDayKey(d)] || 0;
   }).reverse();
   const maxSec = Math.max(...last7, 1);
 
@@ -3215,11 +3276,13 @@ function setListenGap(v) { listenGap = v; saveListenPrefs(); renderListenScreen(
 function listenBackToSetup() {
   listenPause();
   listenSetupMode = true;
+  syncClock67(true);
   renderListenScreen();
 }
 
 function listenStartPlayback() {
   listenCountedIds = new Set(); // yeni oturumda sayım durumu sıfırlanır
+  heardSession67=new Set();
   const cards = getListenScopeCards();
   if (!cards.length) { alert('Bu kapsamda dinlenecek cümle yok.'); return; }
   listenQueue = cards;
@@ -3229,6 +3292,7 @@ function listenStartPlayback() {
   listenPlaying = false;
   listenRepeatsDone = 0;
   listenSetupMode = false;
+  syncClock67();
   renderListenScreen();
 }
 
@@ -3528,15 +3592,17 @@ async function listenPlayCurrent() {
   for (let i = 0; i < listenRepeatCount; i++) {
     if (myToken !== listenAbortToken || !listenPlaying) return;
     renderListenScreen();
+    let played=false;
     try {
       const url = await fetchEdgeTTSBlobUrl(card.dutch, speedToRatePct(listenSpeed));
-      if (myToken !== listenAbortToken) return;
-      await playBlobUrl(url);
+      if (myToken !== listenAbortToken){URL.revokeObjectURL(url);return;}
+      await playBlobUrl(url);played=true;
     } catch (err) {
       if (myToken !== listenAbortToken) return;
-      try { await speakWebSpeech(card.dutch, listenSpeed); } catch (e2) {}
+      try { await speakWebSpeech(card.dutch, listenSpeed);played=true; } catch (e2) {}
     }
     if (myToken !== listenAbortToken || !listenPlaying) return;
+    if(played){noteHeard67(card);}
     listenRepeatsDone++;
     // Her tekrardan sonra — SON tekrar dahil — bekleme süresi dolsun.
     // Önceden son tekrardan sonra önce cümle değişiyor, sessizlik yeni cümlede yaşanıyordu.
@@ -3552,6 +3618,7 @@ async function listenPlayCurrent() {
     listenPlayCurrent();
   } else {
     listenPlaying = false;
+    syncClock67(true);
     renderListenScreen();
   }
 }
@@ -3561,6 +3628,7 @@ function listenTogglePlay() {
     listenPause();
   } else {
     listenPlaying = true;
+    syncClock67();
     renderListenScreen();
     listenPlayCurrent();
   }
@@ -3568,6 +3636,7 @@ function listenTogglePlay() {
 
 function listenPause() {
   listenPlaying = false;
+  syncClock67(true);
   listenAbortToken++;
   if (currentAudio) { try { currentAudio.pause(); } catch(e) {} }
   if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -3905,7 +3974,7 @@ function renderSesli() {
   const doneToday = list.filter(x => x.r.today > 0).length;
   const chip = (id, label) => `<button class="fbtn ${sesliFilter === id ? 'active' : ''}" onclick="setSesliFilter('${id}')">${label}</button>`;
   let h = `<div class="sesli-intro">
-      <p>Cümleyi <b>sesli</b> söyle, her söyleyişte bir kez dokun. Burası çalışma takvimini etkilemez; sadece kaç kez söylediğini sayar.</p>
+      <p>Cümleyi sesli söyleyip işaretle veya oynatıcıyla dinle. İkisi de günlük çalışmana eklenir.</p>
       <button class="btn-cta-soft" onclick="showScreen('listen')">${ic('headphones')}Dinle ve tekrar et</button>
     </div>
     <div class="filters">${chip('zin', 'Cümleler ve deyimler')}${chip('woord', 'Kelimeler')}${chip('all', 'Tümü')}</div>
@@ -5328,9 +5397,9 @@ applyFontScale=function(scale){document.body.style.zoom='1';document.documentEle
 
 // Listening/rehearsal counters never change retrieval scheduling.
 listenMarkCounted=async function(){const c=listenQueue[listenIndex];if(!c||listenCountedIds.has(c.id))return;markSaid(null,c.id);listenCountedIds.add(c.id);renderListenScreen();};
-listenMarkAllCounted=async function(){const pending=listenQueue.filter(c=>!listenCountedIds.has(c.id));for(const c of pending){markSaid(null,c.id);listenCountedIds.add(c.id);}renderListenScreen();toast28(pending.length+' sesli tekrar kaydedildi.');};
+listenMarkAllCounted=async function(){const pending=listenQueue.filter(c=>heardSession67.has(Number(c.id))&&!listenCountedIds.has(c.id));for(const c of pending){markSaid(null,c.id);listenCountedIds.add(c.id);}renderListenScreen();toast28(pending.length+' sesli tekrar kaydedildi.');};
 const baseListenPatch28=listenPatchPlayback;
-listenPatchPlayback=function(){baseListenPatch28();const b=document.getElementById('listen-counted');if(b)b.textContent=listenCountedIds.has(listenQueue[listenIndex]?.id)?'Sesli tekrar kaydedildi':'Sesli tekrar ettim';const all=document.getElementById('listen-markall');if(all)all.textContent='Söylediğim bütün cümleleri sesli tekrar say';};
+listenPatchPlayback=function(){baseListenPatch28();const b=document.getElementById('listen-counted');if(b)b.textContent=listenCountedIds.has(listenQueue[listenIndex]?.id)?'Sesli tekrar kaydedildi':'Sesli tekrar ettim';const all=document.getElementById('listen-markall');if(all){const pending=listenQueue.filter(c=>heardSession67.has(Number(c.id))&&!listenCountedIds.has(c.id)).length;all.disabled=!pending;all.textContent='Dinlediklerimi sesli tekrar say ('+pending+')';}};
 const baseRenderSesli28=renderSesli;
 renderSesli=function(){baseRenderSesli28();document.querySelectorAll('.sesli-row').forEach(el=>{const id=Number(el.id.slice(5)),c=CARDS.find(c=>c.id===id);if(c){el.querySelector('.sesli-nl').textContent=c.dutch;el.querySelector('.sesli-tr').textContent=c.turkish;const b=el.querySelector('.btn-speak');b.removeAttribute('onclick');b.onclick=ev=>speakCard28(ev,id);}});};
 
@@ -5522,7 +5591,7 @@ resetProgress=async function(){
 };
 
 async function initV28(){
- document.querySelector('#screen-sesli h2').lastChild.textContent='Sesli tekrar';
+ document.querySelector('#screen-sesli h2').lastChild.textContent='Dinle ve söyle';
  const filters=document.getElementById('type-filters');filters.insertAdjacentHTML('beforeend','<button class="fbtn" data-filter="check">Kontrol bekleyenler</button>');
  openGroups=new Set(groups28[groupMode]||[]);
  settings28();await initApp();CARDS=CARDS.map(enrich28);cacheCards();
@@ -6187,10 +6256,7 @@ let smartMinutes41 = Math.max(5, Math.min(60, Number(v28Read('kv_smart_minutes41
 let smartOwn41 = v28Read('kv_smart_time41', {});
 let smartOther41 = {};
 let smartClock41 = 0, smartClockTimer41 = null;
-function smartSpent41(){
-  const day=todayStr();
-  return (Number(smartOwn41[day])||0)+(Number(smartOther41[day])||0);
-}
+function smartSpent41(){return getTodaySeconds();}
 function smartRemaining41(){return Math.max(0,smartMinutes41*60-smartSpent41());}
 function setSmartMinutes41(n){
   smartMinutes41 = [10,15,20,30,45,60].includes(Number(n)) ? Number(n) : 20;
@@ -7514,7 +7580,7 @@ async function fullSnapshot49(){
    if(key in local){
       const localValue=local[key];
       const queued=Boolean(outbox28['state:'+key]);
-      if(key==='trash'||/^(v28review:|practice41:|activity:|timelog:|rehearse:|smart_time41:|later$|listen_lists41$|review_reset_at$)/.test(key)){
+      if(key==='trash'||/^(v28review:|practice41:|heard67:|activity:|timelog:|rehearse:|smart_time41:|later$|listen_lists41$|review_reset_at$)/.test(key)){
         states[key]=stateMerge49(states[key],localValue,key);
       }else if(!(key in states)||queued)states[key]=clone49(localValue);
    }
@@ -8219,15 +8285,15 @@ function toggleGoal55(ev,id){
 }
 // Birden fazla cihaz, app_state; hedef için zaman damgası, üretim için event ID.
 const applyBefore55=applyRows28;
-applyRows28=function(){applyBefore55();for(const r of lastServerRows28){if(r.key.startsWith('goal55:')){if(!outbox28['state:'+r.key])rows28[r.key]=newerGoal55(rows28[r.key],r.value);}else if(r.key.startsWith('produce55:'))rows28[r.key]=logUnion49(rows28[r.key],r.value);}persist28();};
+applyRows28=function(){applyBefore55();for(const r of lastServerRows28){if(r.key.startsWith('goal55:')){if(!outbox28['state:'+r.key])rows28[r.key]=newerGoal55(rows28[r.key],r.value);}else if(r.key.startsWith('produce55:')||r.key.startsWith('heard67:'))rows28[r.key]=logUnion49(rows28[r.key],r.value);}persist28();};
 const mergeBefore55=stateMerge49;
-stateMerge49=function(a,b,k){if(k.startsWith('goal55:'))return newerGoal55(a,b);if(k.startsWith('produce55:'))return logUnion49(a,b);return mergeBefore55(a,b,k);};
+stateMerge49=function(a,b,k){if(k.startsWith('goal55:'))return newerGoal55(a,b);if(k.startsWith('produce55:')||k.startsWith('heard67:'))return logUnion49(a,b);return mergeBefore55(a,b,k);};
 const snapshotBefore55=fullSnapshot49;
-fullSnapshot49=async function(){const data=await snapshotBefore55();data.version=APP_VERSION49;data.appVersion=Number(document.title.match(/\bv(\d+)\b/)?.[1])||66;for(const [k,v] of Object.entries(rows28))if(k.startsWith('goal55:')||k.startsWith('produce55:'))data.appState[k]=stateMerge49(data.appState[k],v,k);data.backupIntegrity55={activeGoals: data.cards.filter(c=>data.appState[goalKey55(c.id)]?.target==='active').length,productionEvents:Object.entries(data.appState).filter(([k])=>k.startsWith('produce55:')).reduce((n,[,v])=>n+(Array.isArray(v)?v.length:0),0)};return data;};
+fullSnapshot49=async function(){const data=await snapshotBefore55();data.version=APP_VERSION49;data.appVersion=Number(document.title.match(/\bv(\d+)\b/)?.[1])||66;for(const [k,v] of Object.entries(rows28))if(k.startsWith('goal55:')||k.startsWith('produce55:')||k.startsWith('heard67:'))data.appState[k]=stateMerge49(data.appState[k],v,k);data.backupIntegrity55={activeGoals: data.cards.filter(c=>data.appState[goalKey55(c.id)]?.target==='active').length,productionEvents:Object.entries(data.appState).filter(([k])=>k.startsWith('produce55:')).reduce((n,[,v])=>n+(Array.isArray(v)?v.length:0),0)};return data;};
 const restoreBefore55=restoreBackup28;
 restoreBackup28=async function(data){const result=await restoreBefore55(data),map=result.mapping||{};for(const [k,v] of Object.entries(data.appState||{})){
  if(k.startsWith('goal55:')){const id=map[k.slice(7)];if(!id||!['active','understand'].includes(v?.target))continue;const dest=goalKey55(id),merged=newerGoal55(rows28[dest],v);if(merged!==rows28[dest])state28(dest,merged);}
- if(k.startsWith('produce55:')&&Array.isArray(v)){const mapped=v.filter(e=>e?.id&&map[e.cardId]).map(e=>({...e,cardId:Number(map[e.cardId])}));if(mapped.length)state28(k,logUnion49(rows28[k],mapped));}
+ if((k.startsWith('produce55:')||k.startsWith('heard67:'))&&Array.isArray(v)){const mapped=v.filter(e=>e?.id&&map[e.cardId]).map(e=>({...e,cardId:Number(map[e.cardId])}));if(mapped.length)state28(k,logUnion49(rows28[k],mapped));}
  }await flush28();if(Object.keys(outbox28).length)throw new Error('Aktif kullanım kayıtları eşitleme bekliyor. Yeniden içe aktarma.');renderAll();if(currentScreen==='tekrar')renderStudyStart();return result;};
 exportData=async function(){const el=document.getElementById('io-status');if(el){el.className='settings-status show loading';el.textContent='Tam yedek hazırlanıyor…';}try{const data=await fullSnapshot49();download28(`kantoor-woordenschat-v${data.appVersion}-format${data.version}-TAM-yedek-${todayStr()}.json`,data);if(el){el.className='settings-status show ok';el.textContent=`Tam yedek: ${data.cards.length} kart, ${data.backupIntegrity55.activeGoals} aktif hedef, ${data.backupIntegrity55.productionEvents} üretim kaydı; eski geçmiş dahil.`;}}catch(e){if(el){el.className='settings-status show err';el.textContent='Yedek tamamlanamadı: '+e.message;}}};
 // Ana kütüphane: tek hedef filtresi, kartta küçük ve bağımsız hedef düğmesi.
@@ -8324,7 +8390,7 @@ const progressBefore55=renderProgress;
 renderProgress=function(){progressBefore55();const el=document.getElementById('progress-content');if(!el)return;const active=activePool55(),map=prodMap55(),recognition=CARDS.filter(c=>PROGRESS[c.id]?.sr_last_done).length,used=active.filter(c=>map.get(c.id)?.grade==='bildim').length;el.insertAdjacentHTML('afterbegin',`<section class="metrics55"><h3>İki farklı öğrenme sonucu</h3><div><span><b>${recognition}</b> Anlama/önceki tekrar denemesi olan kart</span><span><b>${used} / ${active.length}</b> Aktif hedefte son denemesi “Kendim kullandım”</span></div><p>Öz değerlendirme; otomatik akıcılık ölçümü değildir. Önceki karma geçmiş korunur.</p></section>`);};
 // Navigation labels and primary route, no new permanent bottom-nav item.
 const homeButton55=document.querySelector('.stat-primary');if(homeButton55){homeButton55.onclick=()=>showScreen('tekrar');const label=homeButton55.querySelector('.stat-cta-top');if(label)label.innerHTML=ic('play')+'Bugünün çalışması';}
-const navToday55=document.querySelector('#nav-tekrar > span:last-child');if(navToday55)navToday55.textContent='Bugün';document.querySelector('.bottom-nav').prepend(document.getElementById('nav-tekrar'));const navAudio55=document.querySelector('#nav-sesli > span:last-child');if(navAudio55)navAudio55.textContent='Sesli';
+const navToday55=document.querySelector('#nav-tekrar > span:last-child');if(navToday55)navToday55.textContent='Bugün';document.querySelector('.bottom-nav').prepend(document.getElementById('nav-tekrar'));const navAudio55=document.querySelector('#nav-sesli > span:last-child');if(navAudio55)navAudio55.textContent='Dinle/Söyle';
 // Fix older UTC yesterday helper (calendar dates in Europe/Amsterdam/local timezone).
 dayStr35=function(offset){const d=new Date();d.setDate(d.getDate()-offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 
@@ -8565,6 +8631,13 @@ async function remove61(ev,id){
 .routes63 button>.ic{flex-shrink:0}
 #screen-tekrar .link63{min-height:44px;padding-inline:4px}
 .path63 #begin63{overflow-wrap:anywhere;min-height:48px}
+[data-palette] .routes63 button:nth-child(1){--icon64:var(--pic0)}
+[data-palette] .routes63 button:nth-child(3){--icon64:var(--pic6)}
+[data-palette] .routes63 button:nth-child(4){--icon64:var(--pic5)}
+#time67{grid-column:1/-1;margin-bottom:8px;font-weight:650}
+[data-palette] #time67{color:var(--hero-soft)}
+#parts66{margin-bottom:4px}
+#screen-sesli .sesli-intro .btn-cta-soft{min-height:48px}
 .path63 progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
 .path63 h2{font:600 clamp(1.45rem,calc(1.65rem * var(--ui-scale)),2.15rem)/1.2 var(--font-display)}
 .path63 p{font-size:var(--work-body);line-height:1.55;color:var(--text2);max-width:58ch;margin:7px 0 16px}
@@ -8613,7 +8686,7 @@ html:has(#card-editor[open]){overflow:hidden}
 :where(.routes63,.path63,.bottom-nav,.work-shell) button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(min-width:760px){.bottom-nav .nav-btn{flex-direction:row;gap:9px}.bottom-nav .nav-btn>span:last-child{font-size:15px}
 .path63{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
-.path63 :is(.meta63,progress){grid-column:1/-1}.path63 p{grid-column:1;margin-bottom:0}.begin63{grid-column:2;grid-row:3/5}.path63 #parts66:not(:empty)~.begin63{grid-row:4/6}
+.path63 :is(.meta63,progress){grid-column:1/-1}.path63 p{grid-column:1;margin-bottom:0}.begin63{grid-column:2;grid-row:5/7}
 }
 @media(max-width:600px){.routes63{grid-template-columns:1fr;gap:8px}.routes63 button{padding:12px}.begin63{width:100%}
 #card-editor{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:94dvh}
@@ -8647,18 +8720,20 @@ function begin63(){
  else if(plan.kind==='speak')startProduction55(plan.ids);
  else startStudy(plan.ids);
 }
+function openRecall67(){
+ const pool=[...studyDueCards('all'),...studyNewCards('all')].filter(c=>!DELETED[c.id]&&ready28(c));
+ if(pool.length){startStudy(pool.slice(0,5).map(c=>c.id));return;}
+ const el=kvEl63('work-extras');el.open=true;renderTekrar();el.scrollIntoView({block:'start',behavior:'auto'});
+}
 function daily63(){
  const p=queue63(),n=p.ids.length;
  const count=p.stats.total,goal=Math.max(1,Number(dailyGoal)||5);
  const parts=kvEl63('parts66');
  parts.replaceChildren();
- if(count){
-  for(const [field,label] of [['cards','Kart'],['active','Aktif kullanım'],['work','İş pratiği']]){
-   const item=document.createElement('span');
-   item.textContent=label+' · '+p.stats[field];
-   parts.append(item);
-  }
- }
+ const goalItem=document.createElement('span');
+ goalItem.textContent='Tüm çalışma biçimleri aynı günlük hedefe eklenir.';
+ parts.append(goalItem);
+ kvEl63('time67').textContent='Bugün '+formatDuration(getTodaySeconds())+' / '+smartMinutes41+' dk';
  kvEl63('score63').textContent=count+' / '+goal;
  kvEl63('goal63').max=goal;kvEl63('goal63').value=Math.min(count,goal);
  const task={
@@ -8668,15 +8743,20 @@ function daily63(){
   work:['Bir iş görüşmesi dene','Bir konuşma seç. Dinle veya kendi cevabını ver.','İş pratiğini aç']
  }[p.kind];
  kvEl63('step63').textContent=task[0];kvEl63('prompt63').textContent=task[1];
+ if(count>=goal||getTodaySeconds()>=smartMinutes41*60){
+  kvEl63('step63').textContent='Günlük hedef tamamlandı';
+  kvEl63('prompt63').textContent='İstersen önerilen çalışmaya veya diğer çalışma biçimlerine devam et.';
+ }
  if(p.kind==='work'&&!document.querySelector('#work-home .work-start')){
   kvEl63('step63').textContent='Kartlarını gözden geçir';
   kvEl63('prompt63').textContent='Hazır bir tur yok. Kart ekleyebilir veya İş pratiği bölümünden bir durumu geri alabilirsin.';
   task[2]='Kartları aç';
  }
  const btn=kvEl63('begin63');btn.disabled=false;btn.textContent=task[2];
- kvEl63('chosen63').textContent=p.active?p.active+' ifade seni bekliyor.':activePool55().length?'Hedeflerini gözden geçir.':'Kartlarda “Kullan” ile hedef seç.';
- const scene=document.querySelector('#work-home h2');
- kvEl63('scene63').textContent=scene?scene.textContent:'Bir diyaloğu dinle ve yanıt ver.';
+ kvEl63('recall67').textContent='Bugün '+p.stats.cards+' kart işlemi · '+p.due+' tekrar hazır';
+ kvEl63('chosen63').textContent='Bugün '+p.stats.active+' deneme · '+p.active+' ifade hazır';
+ kvEl63('audio67').textContent='Bugün '+p.stats.heard+' farklı dinlenen · '+p.stats.said+' sesli tekrar';
+ kvEl63('scene63').textContent='Bugün '+p.stats.work+' alıştırma · Bir iş durumu seç';
 }
 let return63='tekrar',settingsTrigger63=null;
 function back63(){showScreen(return63);settingsTrigger63?.focus({preventScroll:true})}
@@ -8836,7 +8916,7 @@ el('looks65').parentElement.addEventListener('change',sync);
 sync();
 })();
 (()=>{
- const allowed=['tekrar','cards','practice','sesli','progress','settings','trash'], get=()=>currentScreen, key='studyPage65';
+ const allowed=['tekrar','cards','practice','sesli','progress','settings','trash','listen','werk','produce55'], get=()=>currentScreen, key='studyPage65';
  const previous=showScreen;
  let moving=false;
  const positions=new Map();
@@ -8853,7 +8933,9 @@ sync();
  showScreen=function(...args){
   const before=get();
   if(allowed.includes(before))positions.set(before,window.scrollY);
+  if(before!==args[0])stopSession();
   const result=previous.apply(this,args);
+  syncClock67();
   if(!moving&&before!==get())remember(false);
   return result;
  };
@@ -8865,6 +8947,36 @@ sync();
    window.scrollTo({top:positions.get(page)||0,behavior:'instant'});
   }finally{moving=false}
  });
+})();
+
+(()=>{
+ const track=(fn)=>function(...args){const result=fn.apply(this,args);syncClock67();return result;};
+ const prevStart=startStudy,prevClose=closeStudy;
+ let restoring=false;
+ startStudy=function(...args){
+  const was=document.getElementById('st-overlay').classList.contains('show');
+  const result=prevStart.apply(this,args);syncClock67();
+  if(!was&&document.getElementById('st-overlay').classList.contains('show')){
+   try{history.pushState({...history.state,recall67:true},'');}catch(e){}
+  }
+  return result;
+ };
+ closeStudy=function(...args){
+  const open=document.getElementById('st-overlay').classList.contains('show');
+  const result=prevClose.apply(this,args);syncClock67();
+  if(open&&!restoring&&history.state?.recall67)history.back();
+  return result;
+ };
+ window.addEventListener('popstate',()=>{
+  if(document.getElementById('st-overlay').classList.contains('show')){
+   restoring=true;try{closeStudy();}finally{restoring=false;}
+  }
+  if(history.state?.recall67)try{history.replaceState({...history.state,recall67:false},'');}catch(e){}
+ });
+ stFinish=track(stFinish);
+ prodMove55=track(prodMove55);
+ startProduction55=track(startProduction55);
+ showProductionList55=track(showProductionList55);
 })();
 </script>
 <script>initSecure41();</script>
